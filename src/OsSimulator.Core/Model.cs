@@ -30,6 +30,12 @@ public sealed class BlocoControleProcesso
     /// <summary>Instante em que a última thread terminou (usado no tempo de retorno do processo).</summary>
     public int? TempoFinalizacao { get; internal set; }
 
+    /// <summary>Referência ao espaço de endereçamento: a tabela de páginas do processo (compartilhada pelas threads).</summary>
+    public EspacoEnderecamento EspacoEnderecamento { get; } = new();
+
+    /// <summary>Quantas faltas de página as threads deste processo causaram.</summary>
+    public int FaltasPagina { get; internal set; }
+
     public List<BlocoControleThread> Threads { get; } = [];
 
     /// <summary>

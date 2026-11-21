@@ -23,6 +23,13 @@ public sealed record MetricasThread(
 /// <summary>Uso de um dispositivo de E/S.</summary>
 public sealed record MetricasDispositivo(string Dispositivo, TipoDispositivo Tipo, int Atendidas, int TempoOcupado, double Utilizacao);
 
+/// <summary>Uso da memória paginada.</summary>
+public sealed record MetricasMemoria(int NumeroMolduras, int TamanhoPagina, int Acessos, int Faltas, int Substituicoes)
+{
+    /// <summary>Faltas por acesso concluído (cada operação de memória conta uma vez, mesmo se precisou esperar a página).</summary>
+    public double TaxaFaltas => Acessos == 0 ? 0 : (double)Faltas / Acessos;
+}
+
 /// <summary>Tempo de retorno de um processo: da chegada até a finalização da sua última thread.</summary>
 public sealed record MetricasProcesso(string Processo, int Chegada, int Finalizacao)
 {
@@ -37,7 +44,8 @@ public sealed record MetricasSimulacao(
     int TempoTrocas,
     IReadOnlyList<MetricasThread> Threads,
     IReadOnlyList<MetricasProcesso> Processos,
-    IReadOnlyList<MetricasDispositivo> Dispositivos)
+    IReadOnlyList<MetricasDispositivo> Dispositivos,
+    MetricasMemoria Memoria)
 {
     public int TempoOcioso => TempoTotal - TempoUtilCpu - TempoTrocas;
 
@@ -88,7 +96,13 @@ public sealed record MetricasSimulacao(
             motor.Cpu.TempoTotalTrocasContexto,
             threads,
             processos,
-            dispositivos);
+            dispositivos,
+            new MetricasMemoria(
+                motor.Memoria.NumeroMolduras,
+                motor.Memoria.TamanhoPagina,
+                motor.Memoria.AcessosConcluidos,
+                motor.Memoria.Faltas,
+                motor.Memoria.Substituicoes));
     }
 
     /// <summary>Linhas de texto prontas para exibir no terminal (sempre com ponto decimal, para ser reproduzível).</summary>
@@ -104,6 +118,7 @@ public sealed record MetricasSimulacao(
         yield return Invariant($"CPU (tempo total {TempoTotal}) -> carga útil: {TempoUtilCpu} ({UtilizacaoCpu:P1}) | troca de contexto: {TempoTrocas} ({ProporcaoSobrecarga:P1}) | ociosa: {TempoOcioso} ({ProporcaoOciosa:P1})");
         foreach (var d in Dispositivos)
             yield return Invariant($"Dispositivo {d.Dispositivo} ({d.Tipo}) -> {d.Atendidas} pedido(s), ocupado {d.TempoOcupado} ({d.Utilizacao:P1})");
+        yield return Invariant($"Memória ({Memoria.NumeroMolduras} molduras, página {Memoria.TamanhoPagina}) -> {Memoria.Acessos} acesso(s), {Memoria.Faltas} falta(s) ({Memoria.TaxaFaltas:P1}), {Memoria.Substituicoes} substituição(ões)");
         yield return Invariant($"Trocas de contexto: {QuantidadeTrocas} (sobrecarga total {TempoTrocas})");
         yield return Invariant($"Throughput: {Processos.Count} processo(s) em {TempoTotal} = {Throughput:F3} por unidade de tempo");
     }

@@ -23,12 +23,15 @@ public sealed class MotorSimulacao
             ["disco"] = new Dispositivo("disco", TipoDispositivo.Bloco, configuracao.TempoDisco),
             ["terminal"] = new Dispositivo("terminal", TipoDispositivo.Caractere, configuracao.TempoTerminal),
         };
+
+        Memoria = new GerenciadorMemoria(configuracao.TamanhoPagina, configuracao.NumeroMolduras);
     }
 
     public int Relogio { get; private set; }
     public Cpu Cpu { get; } = new();
     public IReadOnlyList<EntradaLog> Registro => _registro;
     public IReadOnlyCollection<Dispositivo> Dispositivos => _dispositivos.Values;
+    public GerenciadorMemoria Memoria { get; }
 
     // ---------------------------------------------------------------- laço principal
 
@@ -61,6 +64,7 @@ public sealed class MotorSimulacao
             case TipoEvento.FimSurtoCpu: TratarFimSurtoCpu(evento.Thread!); break;
             case TipoEvento.FimQuantum: TratarFimQuantum(evento.Thread!); break;
             case TipoEvento.InterrupcaoEs: TratarInterrupcaoEs(evento.Dispositivo!); break;
+            case TipoEvento.FimFaltaPagina: TratarFimFaltaPagina(evento.Thread!, evento.Pagina!.Value); break;
             default: throw new InvalidOperationException($"Evento desconhecido: {evento.Tipo}");
         }
     }
@@ -158,9 +162,7 @@ public sealed class MotorSimulacao
 
         if (requisicao.Bloqueante)
         {
-            thread.TempoBloqueado += Relogio - thread.InicioBloqueioAtual!.Value;
-            thread.InicioBloqueioAtual = null;
-            ColocarNaFilaDeProntos(thread, "DESBLOQUEIO", $"{dispositivo.Nome} concluiu a operação");
+            Desbloquear(thread, $"{dispositivo.Nome} concluiu a operação");
         }
         else
         {
@@ -171,6 +173,33 @@ public sealed class MotorSimulacao
 
         if (dispositivo.IniciarProximo())
             IniciarServicoEs(dispositivo);
+    }
+
+    /// <summary>
+    /// Terminou o atendimento da falta de página: carrega a página (em moldura livre ou expulsando
+    /// a mais antiga, FIFO), atualiza a tabela de páginas e desbloqueia a thread.
+    /// </summary>
+    private void TratarFimFaltaPagina(BlocoControleThread thread, int pagina)
+    {
+        var processo = thread.Processo;
+        var entrada = processo.EspacoEnderecamento.TabelaPaginas[pagina];
+
+        if (entrada.Presente)
+        {
+            // Outra thread do mesmo processo já trouxe esta página enquanto esta esperava.
+            Registrar("CARGA_PAGINA", processo.Identificador,
+                $"página {pagina} já estava carregada na moldura {entrada.Moldura} por outra thread");
+        }
+        else
+        {
+            var (moldura, vitima) = Memoria.CarregarPagina(processo, pagina);
+            if (vitima is not null)
+                Registrar("SUBSTITUICAO", "MEM",
+                    $"FIFO: moldura {moldura} tinha {vitima.Processo.Identificador}/página {vitima.Pagina} (a mais antiga), que foi expulsa");
+            Registrar("CARGA_PAGINA", processo.Identificador, $"página {pagina} carregada na moldura {moldura}");
+        }
+
+        Desbloquear(thread, $"página {pagina} disponível na memória");
     }
 
     // ---------------------------------------------------------------- execução das operações
@@ -196,6 +225,10 @@ public sealed class MotorSimulacao
 
             case OperacaoEs operacaoEs:
                 SolicitarEs(thread, operacaoEs);
+                break;
+
+            case OperacaoMemoria operacaoMemoria:
+                AcessarMemoria(thread, operacaoMemoria);
                 break;
 
             default:
@@ -245,9 +278,7 @@ public sealed class MotorSimulacao
         if (operacao.Bloqueante)
         {
             // Sai da CPU guardando o contexto e fica Bloqueada até a interrupção do dispositivo.
-            Cpu.SalvarContextoELiberar();
-            thread.InicioBloqueioAtual = Relogio;
-            MudarEstado(thread, EstadoThread.Bloqueado, "BLOQUEIO", $"aguardando o {dispositivo.Nome}");
+            Bloquear(thread, $"aguardando o {dispositivo.Nome}");
         }
         else
         {
@@ -265,6 +296,50 @@ public sealed class MotorSimulacao
         _eventos.Enfileirar(new EventoSimulacao(
             Relogio + dispositivo.TempoServico, TipoEvento.InterrupcaoEs,
             requisicao.Thread.Processo, requisicao.Thread, dispositivo));
+    }
+
+    /// <summary>
+    /// Acesso a um endereço lógico. Acerto: o acesso é imediato e a thread segue.
+    /// Falta: a thread bloqueia SEM avançar o PC, para refazer o mesmo acesso quando a página chegar
+    /// (a instrução que causou a falta é reiniciada — Tanenbaum, seção 3.6.2).
+    /// </summary>
+    private void AcessarMemoria(BlocoControleThread thread, OperacaoMemoria operacao)
+    {
+        var processo = thread.Processo;
+        var traducao = Memoria.Traduzir(processo, operacao.Endereco);
+
+        if (traducao.Acerto)
+        {
+            Registrar("ACESSO_MEMORIA", thread.Identificador,
+                $"acerto: lógico {traducao.EnderecoLogico} = página {traducao.Pagina} + deslocamento {traducao.Deslocamento} -> moldura {traducao.Moldura} -> físico {traducao.EnderecoFisico}");
+            Cpu.Registradores!.ContadorPrograma++;
+            processo.ContadorProgramaLogico++;
+            ExecutarOperacaoAtual(thread);
+            return;
+        }
+
+        processo.FaltasPagina++;
+        Registrar("FALTA_PAGINA", thread.Identificador,
+            $"lógico {traducao.EnderecoLogico} = página {traducao.Pagina} (ausente); atendimento leva {_configuracao.TempoFaltaPagina}");
+        Bloquear(thread, $"aguardando a página {traducao.Pagina}");
+        _eventos.Enfileirar(new EventoSimulacao(
+            Relogio + _configuracao.TempoFaltaPagina, TipoEvento.FimFaltaPagina, processo, thread, Pagina: traducao.Pagina));
+    }
+
+    /// <summary>Tira a thread da CPU guardando o contexto e a deixa Bloqueada (usado por E/S e falta de página).</summary>
+    private void Bloquear(BlocoControleThread thread, string motivo)
+    {
+        Cpu.SalvarContextoELiberar();
+        thread.InicioBloqueioAtual = Relogio;
+        MudarEstado(thread, EstadoThread.Bloqueado, "BLOQUEIO", motivo);
+    }
+
+    /// <summary>Fecha o intervalo bloqueado e devolve a thread à fila de prontos (usado por E/S e falta de página).</summary>
+    private void Desbloquear(BlocoControleThread thread, string motivo)
+    {
+        thread.TempoBloqueado += Relogio - thread.InicioBloqueioAtual!.Value;
+        thread.InicioBloqueioAtual = null;
+        ColocarNaFilaDeProntos(thread, "DESBLOQUEIO", motivo);
     }
 
     private void FinalizarThread(BlocoControleThread thread)
@@ -307,6 +382,13 @@ public sealed class MotorSimulacao
             var tipo = processo.Estado == EstadoProcesso.Finalizado ? "FIM_PROCESSO" : "ESTADO_PROCESSO";
             Registrar(tipo, processo.Identificador,
                 $"{estadoAnteriorProcesso} -> {processo.Estado}: causado por {tipoEvento} de {thread.Identificador}");
+
+            if (processo.Estado == EstadoProcesso.Finalizado)
+            {
+                var liberadas = Memoria.LiberarMolduras(processo);
+                if (liberadas > 0)
+                    Registrar("LIBERACAO_MEMORIA", processo.Identificador, $"{liberadas} moldura(s) devolvida(s) à memória");
+            }
         }
     }
 

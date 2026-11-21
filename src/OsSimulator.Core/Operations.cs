@@ -15,3 +15,9 @@ public sealed record OperacaoCpu(int Duracao) : Operacao;
 /// e o resultado é guardado no TCB quando o dispositivo terminar.
 /// </summary>
 public sealed record OperacaoEs(string Dispositivo, bool Bloqueante) : Operacao;
+
+/// <summary>
+/// Acesso a um endereço LÓGICO do espaço de endereçamento do processo.
+/// Se a página estiver na memória (acerto), o acesso é imediato; se não (falta), a thread bloqueia.
+/// </summary>
+public sealed record OperacaoMemoria(int Endereco) : Operacao;

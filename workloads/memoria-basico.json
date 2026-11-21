@@ -1,0 +1,28 @@
+{
+  "processos": [
+    {
+      "identificador": "P1",
+      "tempoChegada": 0,
+      "prioridade": 1,
+      "threads": [
+        {
+          "identificador": "T1",
+          "operacoes": [
+            { "tipo": "memoria", "endereco": 0 },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "memoria", "endereco": 4 },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "memoria", "endereco": 8 },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "memoria", "endereco": 0 },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "memoria", "endereco": 12 },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "memoria", "endereco": 0 },
+            { "tipo": "cpu", "duracao": 1 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -75,6 +75,11 @@ public static class LeitorCargaTrabalho
                         $"Dispositivo inválido '{entrada.Dispositivo}' em {idThread}. Use: {string.Join(", ", Dispositivo.NomesConhecidos)}.");
                 return new OperacaoEs(dispositivo, entrada.Bloqueante ?? true);
 
+            case "memoria":
+                if (entrada.Endereco is null || entrada.Endereco < 0)
+                    throw new ArgumentException($"Operação de memória sem endereço válido (>= 0) em {idThread}.");
+                return new OperacaoMemoria(entrada.Endereco.Value);
+
             default:
                 throw new ArgumentException($"Tipo de operação desconhecido '{entrada.Tipo}' em {idThread}.");
         }
@@ -106,5 +111,6 @@ public static class LeitorCargaTrabalho
         public int Duracao { get; set; }
         public string? Dispositivo { get; set; }
         public bool? Bloqueante { get; set; }   // se omitido, a E/S é bloqueante
+        public int? Endereco { get; set; }      // endereço lógico (operação de memória)
     }
 }

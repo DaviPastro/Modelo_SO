@@ -29,6 +29,13 @@ var testes = new (string Nome, Action Executar)[]
     ("Fila do dispositivo atende em ordem de chegada", FilaDoDispositivoFcfs),
     ("E/S não bloqueante guarda o resultado no TCB sem bloquear", EsNaoBloqueante),
     ("Leitor rejeita dispositivo desconhecido", LeitorRejeitaDispositivoDesconhecido),
+    // Etapa 5 — memória paginada
+    ("Tradução de endereço lógico para físico", TraducaoDeEndereco),
+    ("Falta de página bloqueia a thread e o acesso é refeito", FaltaDePaginaBloqueiaERefaz),
+    ("Substituição FIFO expulsa a página carregada há mais tempo", SubstituicaoFifo),
+    ("Acessos à mesma página só geram uma falta", AcessosMesmaPaginaUmaFalta),
+    ("Molduras são liberadas quando o processo termina", MoldurasLiberadasAoTerminar),
+    ("Leitor rejeita endereço de memória negativo", LeitorRejeitaEnderecoNegativo),
 };
 
 var falhas = 0;
@@ -361,12 +368,121 @@ static void LeitorRejeitaDispositivoDesconhecido()
     }
 }
 
+// ------------------------------------------------------------------ testes da etapa 5
+
+static void TraducaoDeEndereco()
+{
+    // Página de tamanho 4: endereço 13 = página 3, deslocamento 1. Página 3 vai para a moldura 0 -> físico 0*4+1 = 1.
+    var memoria = new GerenciadorMemoria(tamanhoPagina: 4, numeroMolduras: 2);
+    var processo = new BlocoControleProcesso("P1", 0, 1);
+
+    var antes = memoria.Traduzir(processo, 13);
+    Assert(!antes.Acerto && antes.Pagina == 3 && antes.Deslocamento == 1, $"Antes de carregar deveria ser falta na página 3: {antes}");
+
+    memoria.CarregarPagina(processo, 3);   // moldura 0
+    memoria.CarregarPagina(processo, 0);   // moldura 1
+    var t13 = memoria.Traduzir(processo, 13);
+    var t2 = memoria.Traduzir(processo, 2);
+    Assert(t13.Acerto && t13.Moldura == 0 && t13.EnderecoFisico == 1, $"Tradução de 13 incorreta: {t13}");
+    Assert(t2.Acerto && t2.Moldura == 1 && t2.EnderecoFisico == 6, $"Tradução de 2 incorreta: {t2}");
+}
+
+static void FaltaDePaginaBloqueiaERefaz()
+{
+    // T1 acessa o endereço 5 (página 1): falta em 0, bloqueia até 3, volta e o acesso agora é acerto.
+    var processo = ProcessoComOperacoes("P1", 0, "T1", new OperacaoMemoria(5));
+    var carga = new CargaTrabalho([processo]);
+    var motor = CriarMotorCom(new EscalonadorFcfs(), custoTroca: 0, tempoFaltaPagina: 3);
+    motor.Executar(carga);
+
+    var tipos = motor.Registro.Where(e => e.Sujeito == "T1").Select(e => e.Tipo).ToList();
+    var falta = tipos.IndexOf("FALTA_PAGINA");
+    var bloqueio = tipos.IndexOf("BLOQUEIO");
+    var acesso = tipos.IndexOf("ACESSO_MEMORIA");
+    Assert(falta >= 0 && falta < bloqueio && bloqueio < acesso, $"Sequência inesperada: {string.Join(", ", tipos)}");
+    Assert(motor.Relogio == 3, $"Relógio final deveria ser 3, mas foi {motor.Relogio}.");
+    Assert(processo.Threads[0].TempoBloqueado == 3, "A thread deveria ficar 3 unidades bloqueada.");
+
+    var memoria = MetricasSimulacao.Calcular(carga, motor).Memoria;
+    Assert(memoria.Acessos == 1 && memoria.Faltas == 1, $"Métricas de memória incorretas: {memoria}");
+}
+
+static void SubstituicaoFifo()
+{
+    // 2 molduras. Carrega páginas 0 e 1, ACESSA a 0 (acerto) e carrega a 2.
+    // FIFO expulsa a 0 (carregada primeiro), mesmo ela tendo sido usada por último — o LRU expulsaria a 1.
+    var memoria = new GerenciadorMemoria(tamanhoPagina: 4, numeroMolduras: 2);
+    var processo = new BlocoControleProcesso("P1", 0, 1);
+    memoria.CarregarPagina(processo, 0);
+    memoria.CarregarPagina(processo, 1);
+    memoria.Traduzir(processo, 0);
+
+    var (moldura, vitima) = memoria.CarregarPagina(processo, 2);
+    Assert(vitima is not null && vitima.Pagina == 0 && moldura == 0, $"Vítima deveria ser a página 0 (moldura 0), mas foi {vitima}.");
+    Assert(!processo.EspacoEnderecamento.TabelaPaginas[0].Presente, "A página 0 deveria estar marcada como ausente.");
+
+    var (_, segundaVitima) = memoria.CarregarPagina(processo, 3);
+    Assert(segundaVitima?.Pagina == 1, $"A próxima vítima deveria ser a página 1, mas foi {segundaVitima}.");
+    Assert(memoria.Substituicoes == 2, "Deveriam ter ocorrido 2 substituições.");
+}
+
+static void AcessosMesmaPaginaUmaFalta()
+{
+    // Endereços 0 e 1 estão na mesma página (tamanho 4): só o primeiro causa falta.
+    // Linha do tempo: falta em 0, página chega em 3, dois acertos e CPU de 3 a 5.
+    var carga = new CargaTrabalho([ProcessoComOperacoes("P1", 0, "T1",
+        new OperacaoMemoria(0), new OperacaoMemoria(1), new OperacaoCpu(2))]);
+    var motor = CriarMotorCom(new EscalonadorFcfs(), custoTroca: 0, tempoFaltaPagina: 3);
+    motor.Executar(carga);
+
+    var memoria = MetricasSimulacao.Calcular(carga, motor).Memoria;
+    Assert(memoria.Acessos == 2 && memoria.Faltas == 1, $"Esperava 2 acessos e 1 falta: {memoria}");
+    Assert(motor.Relogio == 5, $"Relógio final deveria ser 5, mas foi {motor.Relogio}.");
+}
+
+static void MoldurasLiberadasAoTerminar()
+{
+    var motor = CriarMotorCom(new EscalonadorFcfs(), custoTroca: 0, tempoFaltaPagina: 1);
+    motor.Executar(new CargaTrabalho([ProcessoComOperacoes("P1", 0, "T1", new OperacaoMemoria(0), new OperacaoMemoria(4))]));
+
+    Assert(motor.Memoria.Molduras.All(m => m is null), "Todas as molduras deveriam estar livres ao final.");
+    Assert(motor.Registro.Any(e => e.Tipo == "LIBERACAO_MEMORIA"), "O log deveria registrar a liberação da memória.");
+}
+
+static void LeitorRejeitaEnderecoNegativo()
+{
+    var caminho = Path.GetTempFileName();
+    File.WriteAllText(caminho, """{ "processos": [ { "identificador": "P1", "tempoChegada": 0, "prioridade": 1, "threads": [ { "identificador": "T1", "operacoes": [ { "tipo": "memoria", "endereco": -4 } ] } ] } ] }""");
+    try
+    {
+        LeitorCargaTrabalho.Ler(caminho);
+        throw new InvalidOperationException("O leitor deveria ter rejeitado o endereço -4.");
+    }
+    catch (ArgumentException)
+    {
+        // esperado
+    }
+    finally
+    {
+        File.Delete(caminho);
+    }
+}
+
 // ------------------------------------------------------------------ auxiliares
 
 static MotorSimulacao CriarMotor(int custoTroca) => CriarMotorCom(new EscalonadorFcfs(), custoTroca);
 
-static MotorSimulacao CriarMotorCom(IEscalonador escalonador, int custoTroca, int tempoDisco = 6, int tempoTerminal = 3) =>
-    new(escalonador, new ConfiguracaoSimulacao { CustoTrocaContexto = custoTroca, TempoDisco = tempoDisco, TempoTerminal = tempoTerminal });
+static MotorSimulacao CriarMotorCom(IEscalonador escalonador, int custoTroca, int tempoDisco = 6, int tempoTerminal = 3,
+    int tempoFaltaPagina = 5, int tamanhoPagina = 4, int molduras = 4) =>
+    new(escalonador, new ConfiguracaoSimulacao
+    {
+        CustoTrocaContexto = custoTroca,
+        TempoDisco = tempoDisco,
+        TempoTerminal = tempoTerminal,
+        TempoFaltaPagina = tempoFaltaPagina,
+        TamanhoPagina = tamanhoPagina,
+        NumeroMolduras = molduras,
+    });
 
 static BlocoControleProcesso ProcessoComOperacoes(string identificador, int tempoChegada, string idThread, params Operacao[] operacoes)
 {
