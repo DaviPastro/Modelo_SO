@@ -1,0 +1,39 @@
+{
+  "processos": [
+    {
+      "identificador": "P1",
+      "tempoChegada": 0,
+      "prioridade": 1,
+      "threads": [
+        {
+          "identificador": "T1",
+          "operacoes": [
+            { "tipo": "arquivo", "acao": "criar_diretorio", "caminho": "/docs" },
+            { "tipo": "arquivo", "acao": "criar", "caminho": "/docs/notas.txt" },
+            { "tipo": "arquivo", "acao": "abrir", "caminho": "/docs/notas.txt", "modo": "rw" },
+            { "tipo": "arquivo", "acao": "escrever", "caminho": "/docs/notas.txt", "bytes": 10 },
+            { "tipo": "arquivo", "acao": "fechar", "caminho": "/docs/notas.txt" },
+            { "tipo": "arquivo", "acao": "listar", "caminho": "/docs" }
+          ]
+        }
+      ]
+    },
+    {
+      "identificador": "P2",
+      "tempoChegada": 1,
+      "prioridade": 2,
+      "threads": [
+        {
+          "identificador": "T2",
+          "operacoes": [
+            { "tipo": "arquivo", "acao": "abrir", "caminho": "/docs/notas.txt", "modo": "r" },
+            { "tipo": "arquivo", "acao": "ler", "caminho": "/docs/notas.txt", "bytes": 6 },
+            { "tipo": "arquivo", "acao": "escrever", "caminho": "/docs/notas.txt", "bytes": 2 },
+            { "tipo": "arquivo", "acao": "fechar", "caminho": "/docs/notas.txt" },
+            { "tipo": "arquivo", "acao": "remover", "caminho": "/docs" }
+          ]
+        }
+      ]
+    }
+  ]
+}

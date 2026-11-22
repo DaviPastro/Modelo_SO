@@ -36,6 +36,15 @@ var testes = new (string Nome, Action Executar)[]
     ("Acessos à mesma página só geram uma falta", AcessosMesmaPaginaUmaFalta),
     ("Molduras são liberadas quando o processo termina", MoldurasLiberadasAoTerminar),
     ("Leitor rejeita endereço de memória negativo", LeitorRejeitaEnderecoNegativo),
+    // Etapa 6 — sistema de arquivos
+    ("Criar, abrir, escrever, fechar e ler um arquivo", OperacoesBasicasDeArquivo),
+    ("Alocação encadeada usa blocos não contíguos", AlocacaoEncadeada),
+    ("Operações inválidas são detectadas", OperacoesInvalidasDetectadas),
+    ("Diretórios formam uma árvore e podem ser listados", DiretoriosEListagem),
+    ("Escrita no motor bloqueia a thread no disco", EscritaBloqueiaNoDisco),
+    ("Erro de arquivo não interrompe a thread", ErroDeArquivoNaoInterrompe),
+    ("Descritores abertos são fechados quando o processo termina", DescritoresFechadosAoTerminar),
+    ("Leitor rejeita caminho de arquivo relativo", LeitorRejeitaCaminhoRelativo),
 };
 
 var falhas = 0;
@@ -468,6 +477,149 @@ static void LeitorRejeitaEnderecoNegativo()
     }
 }
 
+// ------------------------------------------------------------------ testes da etapa 6
+
+static void OperacoesBasicasDeArquivo()
+{
+    var fs = new SistemaArquivos();
+    var p = new BlocoControleProcesso("P1", 0, 1);
+
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Criar, "/a.txt"), 0));
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Abrir, "/a.txt", modo: "rw"), 0));
+    Assert(p.TabelaDescritores.ContainsKey(0) && fs.TabelaGlobal.Count == 1, "Abrir deveria criar o descritor 0 e uma entrada na tabela global.");
+
+    var escrita = fs.Executar(p, Arq(AcaoArquivo.Escrever, "/a.txt", bytes: 10), 1);
+    Assert(escrita.Sucesso && escrita.UsaDisco, "A escrita deveria ter sucesso e usar o disco.");
+
+    var no = p.TabelaDescritores[0].No;
+    Assert(no.Tamanho == 10 && no.QuantidadeBlocos == 3, $"10 bytes em blocos de 4 deveriam ocupar 3 blocos (tamanho {no.Tamanho}, blocos {no.QuantidadeBlocos}).");
+
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Fechar, "/a.txt"), 2));
+    Assert(p.TabelaDescritores.Count == 0 && fs.TabelaGlobal.Count == 0, "Fechar deveria remover o descritor e a entrada global.");
+
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Abrir, "/a.txt"), 3));
+    var leitura = fs.Executar(p, Arq(AcaoArquivo.Ler, "/a.txt", bytes: 6), 3);
+    Assert(leitura.Sucesso && leitura.Mensagem.Contains("leu 6"), $"Deveria ler 6 bytes: {leitura.Mensagem}");
+    Assert(p.TabelaDescritores[0].Posicao == 6, "A posição de leitura deveria avançar para 6.");
+}
+
+static void AlocacaoEncadeada()
+{
+    // A e B escrevem alternadamente: os blocos de A não ficam lado a lado, a cadeia os liga.
+    var fs = new SistemaArquivos();
+    var p = new BlocoControleProcesso("P1", 0, 1);
+    foreach (var nome in new[] { "/A", "/B" })
+    {
+        ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Criar, nome), 0));
+        ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Abrir, nome, modo: "rw"), 0));
+    }
+
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Escrever, "/A", bytes: 4), 0));   // A: bloco 0
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Escrever, "/B", bytes: 4), 0));   // B: bloco 1
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Escrever, "/A", bytes: 4), 0));   // A: bloco 2
+    var noA = p.TabelaDescritores[0].No;
+    Assert(fs.CadeiaDeBlocos(noA).SequenceEqual(new[] { 0, 2 }), $"Cadeia de A deveria ser 0 -> 2: {string.Join(" -> ", fs.CadeiaDeBlocos(noA))}");
+
+    // Remover B libera o bloco 1, que é reaproveitado pela próxima escrita de A.
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Fechar, "/B"), 0));
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Remover, "/B"), 0));
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Escrever, "/A", bytes: 4), 0));   // A: bloco 1
+    Assert(fs.CadeiaDeBlocos(noA).SequenceEqual(new[] { 0, 2, 1 }), $"Cadeia de A deveria ser 0 -> 2 -> 1: {string.Join(" -> ", fs.CadeiaDeBlocos(noA))}");
+}
+
+static void OperacoesInvalidasDetectadas()
+{
+    var fs = new SistemaArquivos();
+    var p = new BlocoControleProcesso("P1", 0, 1);
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Criar, "/so-leitura.txt", permissoes: "r"), 0));
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.CriarDiretorio, "/dir"), 0));
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Criar, "/dir/x"), 0));
+
+    ExigirFalha(fs.Executar(p, Arq(AcaoArquivo.Ler, "/so-leitura.txt", bytes: 1), 0), "leitura de arquivo fechado");
+    ExigirFalha(fs.Executar(p, Arq(AcaoArquivo.Abrir, "/nao-existe.txt"), 0), "caminho inexistente");
+    ExigirFalha(fs.Executar(p, Arq(AcaoArquivo.Abrir, "/so-leitura.txt", modo: "rw"), 0), "violação de permissão");
+    ExigirFalha(fs.Executar(p, Arq(AcaoArquivo.Criar, "/nada/y"), 0), "criar em diretório inexistente");
+    ExigirFalha(fs.Executar(p, Arq(AcaoArquivo.Criar, "/dir/x"), 0), "criar arquivo que já existe");
+    ExigirFalha(fs.Executar(p, Arq(AcaoArquivo.Remover, "/dir"), 0), "remover diretório não vazio");
+
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Abrir, "/so-leitura.txt"), 0));
+    ExigirFalha(fs.Executar(p, Arq(AcaoArquivo.Escrever, "/so-leitura.txt", bytes: 1), 0), "escrever com descritor somente leitura");
+    ExigirFalha(fs.Executar(p, Arq(AcaoArquivo.Remover, "/so-leitura.txt"), 0), "remover arquivo aberto");
+
+    Assert(fs.OperacoesInvalidas == 8, $"Deveriam ser 8 operações inválidas, mas foram {fs.OperacoesInvalidas}.");
+}
+
+static void DiretoriosEListagem()
+{
+    var fs = new SistemaArquivos();
+    var p = new BlocoControleProcesso("P1", 0, 1);
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.CriarDiretorio, "/docs"), 0));
+    ExigirSucesso(fs.Executar(p, Arq(AcaoArquivo.Criar, "/docs/notas.txt"), 0));
+
+    var raiz = fs.Executar(p, Arq(AcaoArquivo.Listar, "/"), 0);
+    var docs = fs.Executar(p, Arq(AcaoArquivo.Listar, "/docs"), 0);
+    Assert(raiz.Sucesso && raiz.Mensagem.Contains("docs/"), $"A raiz deveria conter docs/: {raiz.Mensagem}");
+    Assert(docs.Sucesso && docs.Mensagem.Contains("notas.txt"), $"/docs deveria conter notas.txt: {docs.Mensagem}");
+    Assert(fs.Raiz.Filhos["docs"].Filhos["notas.txt"].Pai == fs.Raiz.Filhos["docs"], "O pai de notas.txt deveria ser /docs.");
+}
+
+static void EscritaBloqueiaNoDisco()
+{
+    // criar, abrir e escrever em 0 -> escrita vai ao disco (0-4), thread bloqueada -> volta em 4, fecha e termina.
+    var carga = new CargaTrabalho([ProcessoComOperacoes("P1", 0, "T1",
+        Arq(AcaoArquivo.Criar, "/f"), Arq(AcaoArquivo.Abrir, "/f", modo: "rw"),
+        Arq(AcaoArquivo.Escrever, "/f", bytes: 8), Arq(AcaoArquivo.Fechar, "/f"))]);
+    var motor = CriarMotorCom(new EscalonadorFcfs(), custoTroca: 0, tempoDisco: 4);
+    motor.Executar(carga);
+
+    Assert(motor.Registro.Count(e => e.Tipo == "ARQUIVO") == 4, "Deveriam ser registradas 4 operações de arquivo.");
+    Assert(motor.Registro.Any(e => e.Tipo == "BLOQUEIO" && e.Sujeito == "T1"), "A escrita deveria bloquear a thread.");
+    Assert(motor.Relogio == 4, $"Relógio final deveria ser 4, mas foi {motor.Relogio}.");
+
+    var disco = MetricasSimulacao.Calcular(carga, motor).Dispositivos.Single(d => d.Dispositivo == "disco");
+    Assert(disco.Atendidas == 1, "O disco deveria ter atendido 1 pedido.");
+}
+
+static void ErroDeArquivoNaoInterrompe()
+{
+    // Lê um arquivo que não foi aberto: erro registrado, mas a thread continua e faz sua CPU.
+    var motor = CriarMotorCom(new EscalonadorFcfs(), custoTroca: 0);
+    motor.Executar(new CargaTrabalho([ProcessoComOperacoes("P1", 0, "T1",
+        Arq(AcaoArquivo.Ler, "/x", bytes: 4), new OperacaoCpu(2))]));
+
+    Assert(motor.Registro.Any(e => e.Tipo == "ERRO_ARQUIVO"), "O erro deveria ser registrado no log.");
+    Assert(motor.Registro.Single(e => e.Tipo == "FINALIZACAO").Tempo == 2, "A thread deveria terminar normalmente em 2.");
+}
+
+static void DescritoresFechadosAoTerminar()
+{
+    var processo = ProcessoComOperacoes("P1", 0, "T1", Arq(AcaoArquivo.Criar, "/f"), Arq(AcaoArquivo.Abrir, "/f"));
+    var motor = CriarMotorCom(new EscalonadorFcfs(), custoTroca: 0);
+    motor.Executar(new CargaTrabalho([processo]));
+
+    Assert(processo.TabelaDescritores.Count == 0 && motor.Arquivos.TabelaGlobal.Count == 0, "Os descritores deveriam ser fechados.");
+    Assert(motor.Registro.Any(e => e.Tipo == "ARQUIVOS_FECHADOS"), "O log deveria registrar o fechamento automático.");
+}
+
+static void LeitorRejeitaCaminhoRelativo()
+{
+    var caminho = Path.GetTempFileName();
+    File.WriteAllText(caminho, """{ "processos": [ { "identificador": "P1", "tempoChegada": 0, "prioridade": 1, "threads": [ { "identificador": "T1", "operacoes": [ { "tipo": "arquivo", "acao": "criar", "caminho": "docs/a.txt" } ] } ] } ] }""");
+    try
+    {
+        LeitorCargaTrabalho.Ler(caminho);
+        throw new InvalidOperationException("O leitor deveria ter rejeitado o caminho relativo.");
+    }
+    catch (ArgumentException)
+    {
+        // esperado
+    }
+    finally
+    {
+        File.Delete(caminho);
+    }
+}
+
 // ------------------------------------------------------------------ auxiliares
 
 static MotorSimulacao CriarMotor(int custoTroca) => CriarMotorCom(new EscalonadorFcfs(), custoTroca);
@@ -511,6 +663,19 @@ static void ExigirErro(Action acao, string caso)
     try { acao(); }
     catch (ArgumentException) { return; }
     throw new InvalidOperationException($"Deveria ter rejeitado: {caso}.");
+}
+
+static OperacaoArquivo Arq(AcaoArquivo acao, string caminho, int bytes = 0, string modo = "r", string permissoes = "rw") =>
+    new(acao, caminho, bytes, modo, permissoes);
+
+static void ExigirSucesso(ResultadoArquivo resultado)
+{
+    if (!resultado.Sucesso) throw new InvalidOperationException($"Operação deveria ter sucesso: {resultado.Mensagem}");
+}
+
+static void ExigirFalha(ResultadoArquivo resultado, string caso)
+{
+    if (resultado.Sucesso) throw new InvalidOperationException($"Deveria ter falhado ({caso}): {resultado.Mensagem}");
 }
 
 static void Assert(bool condicao, string mensagem)

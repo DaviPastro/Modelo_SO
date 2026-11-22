@@ -80,9 +80,46 @@ public static class LeitorCargaTrabalho
                     throw new ArgumentException($"Operação de memória sem endereço válido (>= 0) em {idThread}.");
                 return new OperacaoMemoria(entrada.Endereco.Value);
 
+            case "arquivo":
+                return CriarOperacaoArquivo(entrada, idThread);
+
             default:
                 throw new ArgumentException($"Tipo de operação desconhecido '{entrada.Tipo}' em {idThread}.");
         }
+    }
+
+    private static OperacaoArquivo CriarOperacaoArquivo(EntradaOperacao entrada, string idThread)
+    {
+        var acao = entrada.Acao?.ToLowerInvariant() switch
+        {
+            "criar" => AcaoArquivo.Criar,
+            "criar_diretorio" => AcaoArquivo.CriarDiretorio,
+            "abrir" => AcaoArquivo.Abrir,
+            "ler" => AcaoArquivo.Ler,
+            "escrever" => AcaoArquivo.Escrever,
+            "fechar" => AcaoArquivo.Fechar,
+            "remover" => AcaoArquivo.Remover,
+            "listar" => AcaoArquivo.Listar,
+            _ => throw new ArgumentException(
+                $"Ação de arquivo inválida '{entrada.Acao}' em {idThread}. " +
+                "Use: criar, criar_diretorio, abrir, ler, escrever, fechar, remover, listar."),
+        };
+
+        if (string.IsNullOrWhiteSpace(entrada.Caminho) || !entrada.Caminho.StartsWith('/'))
+            throw new ArgumentException($"Operação de arquivo em {idThread} precisa de um caminho absoluto (começando com '/').");
+
+        var bytes = entrada.Bytes ?? 0;
+        if ((acao == AcaoArquivo.Ler || acao == AcaoArquivo.Escrever) && bytes <= 0)
+            throw new ArgumentException($"Leitura/escrita em {idThread} precisa de \"bytes\" maior que zero.");
+
+        var modo = entrada.Modo?.ToLowerInvariant() ?? "r";
+        var permissoes = entrada.Permissoes?.ToLowerInvariant() ?? "rw";
+        if (modo != "r" && modo != "rw")
+            throw new ArgumentException($"Modo de abertura inválido '{entrada.Modo}' em {idThread}. Use r ou rw.");
+        if (permissoes != "r" && permissoes != "rw")
+            throw new ArgumentException($"Permissões inválidas '{entrada.Permissoes}' em {idThread}. Use r ou rw.");
+
+        return new OperacaoArquivo(acao, entrada.Caminho, bytes, modo, permissoes);
     }
 
     // Classes que espelham o formato do JSON (usadas só durante a leitura).
@@ -112,5 +149,10 @@ public static class LeitorCargaTrabalho
         public string? Dispositivo { get; set; }
         public bool? Bloqueante { get; set; }   // se omitido, a E/S é bloqueante
         public int? Endereco { get; set; }      // endereço lógico (operação de memória)
+        public string? Acao { get; set; }       // operação de arquivo: criar, abrir, ler...
+        public string? Caminho { get; set; }
+        public int? Bytes { get; set; }
+        public string? Modo { get; set; }       // abertura: r ou rw
+        public string? Permissoes { get; set; } // criação: r ou rw
     }
 }

@@ -21,3 +21,9 @@ public sealed record OperacaoEs(string Dispositivo, bool Bloqueante) : Operacao;
 /// Se a página estiver na memória (acerto), o acesso é imediato; se não (falta), a thread bloqueia.
 /// </summary>
 public sealed record OperacaoMemoria(int Endereco) : Operacao;
+
+/// <summary>
+/// Operação no sistema de arquivos. Ler e escrever (com sucesso) também geram um pedido BLOQUEANTE ao disco.
+/// Modo de abertura: "r" (padrão) ou "rw". Permissões do arquivo criado: "rw" (padrão) ou "r".
+/// </summary>
+public sealed record OperacaoArquivo(AcaoArquivo Acao, string Caminho, int Bytes = 0, string Modo = "r", string Permissoes = "rw") : Operacao;

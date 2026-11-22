@@ -30,6 +30,9 @@ public sealed record MetricasMemoria(int NumeroMolduras, int TamanhoPagina, int 
     public double TaxaFaltas => Acessos == 0 ? 0 : (double)Faltas / Acessos;
 }
 
+/// <summary>Uso do sistema de arquivos.</summary>
+public sealed record MetricasArquivos(int OperacoesComSucesso, int OperacoesInvalidas, int BlocosUsados, int TotalBlocos);
+
 /// <summary>Tempo de retorno de um processo: da chegada até a finalização da sua última thread.</summary>
 public sealed record MetricasProcesso(string Processo, int Chegada, int Finalizacao)
 {
@@ -45,7 +48,8 @@ public sealed record MetricasSimulacao(
     IReadOnlyList<MetricasThread> Threads,
     IReadOnlyList<MetricasProcesso> Processos,
     IReadOnlyList<MetricasDispositivo> Dispositivos,
-    MetricasMemoria Memoria)
+    MetricasMemoria Memoria,
+    MetricasArquivos Arquivos)
 {
     public int TempoOcioso => TempoTotal - TempoUtilCpu - TempoTrocas;
 
@@ -102,7 +106,12 @@ public sealed record MetricasSimulacao(
                 motor.Memoria.TamanhoPagina,
                 motor.Memoria.AcessosConcluidos,
                 motor.Memoria.Faltas,
-                motor.Memoria.Substituicoes));
+                motor.Memoria.Substituicoes),
+            new MetricasArquivos(
+                motor.Arquivos.OperacoesComSucesso,
+                motor.Arquivos.OperacoesInvalidas,
+                SistemaArquivos.TotalBlocos - motor.Arquivos.BlocosLivres,
+                SistemaArquivos.TotalBlocos));
     }
 
     /// <summary>Linhas de texto prontas para exibir no terminal (sempre com ponto decimal, para ser reproduzível).</summary>
@@ -119,6 +128,7 @@ public sealed record MetricasSimulacao(
         foreach (var d in Dispositivos)
             yield return Invariant($"Dispositivo {d.Dispositivo} ({d.Tipo}) -> {d.Atendidas} pedido(s), ocupado {d.TempoOcupado} ({d.Utilizacao:P1})");
         yield return Invariant($"Memória ({Memoria.NumeroMolduras} molduras, página {Memoria.TamanhoPagina}) -> {Memoria.Acessos} acesso(s), {Memoria.Faltas} falta(s) ({Memoria.TaxaFaltas:P1}), {Memoria.Substituicoes} substituição(ões)");
+        yield return Invariant($"Arquivos -> {Arquivos.OperacoesComSucesso} operação(ões) com sucesso, {Arquivos.OperacoesInvalidas} inválida(s) | blocos usados: {Arquivos.BlocosUsados} de {Arquivos.TotalBlocos} (bloco de {SistemaArquivos.TamanhoBloco} B)");
         yield return Invariant($"Trocas de contexto: {QuantidadeTrocas} (sobrecarga total {TempoTrocas})");
         yield return Invariant($"Throughput: {Processos.Count} processo(s) em {TempoTotal} = {Throughput:F3} por unidade de tempo");
     }

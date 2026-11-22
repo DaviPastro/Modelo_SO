@@ -36,6 +36,9 @@ public sealed class BlocoControleProcesso
     /// <summary>Quantas faltas de página as threads deste processo causaram.</summary>
     public int FaltasPagina { get; internal set; }
 
+    /// <summary>Tabela de arquivos abertos do processo: descritor → entrada da tabela global.</summary>
+    public SortedDictionary<int, ArquivoAberto> TabelaDescritores { get; } = new();
+
     public List<BlocoControleThread> Threads { get; } = [];
 
     /// <summary>

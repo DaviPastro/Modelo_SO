@@ -32,6 +32,7 @@ public sealed class MotorSimulacao
     public IReadOnlyList<EntradaLog> Registro => _registro;
     public IReadOnlyCollection<Dispositivo> Dispositivos => _dispositivos.Values;
     public GerenciadorMemoria Memoria { get; }
+    public SistemaArquivos Arquivos { get; } = new();
 
     // ---------------------------------------------------------------- laço principal
 
@@ -231,6 +232,10 @@ public sealed class MotorSimulacao
                 AcessarMemoria(thread, operacaoMemoria);
                 break;
 
+            case OperacaoArquivo operacaoArquivo:
+                ExecutarOperacaoArquivo(thread, operacaoArquivo);
+                break;
+
             default:
                 throw new InvalidOperationException($"Operação não suportada: {operacao}");
         }
@@ -263,19 +268,25 @@ public sealed class MotorSimulacao
     /// </summary>
     private void SolicitarEs(BlocoControleThread thread, OperacaoEs operacao)
     {
-        var dispositivo = _dispositivos[operacao.Dispositivo];
-        var registradores = Cpu.Registradores!;
-        registradores.ContadorPrograma++;
+        Cpu.Registradores!.ContadorPrograma++;
         thread.Processo.ContadorProgramaLogico++;
+        PedirDispositivo(thread, _dispositivos[operacao.Dispositivo], operacao.Bloqueante);
+    }
 
-        var modo = operacao.Bloqueante ? "bloqueante" : "não bloqueante";
+    /// <summary>
+    /// Coloca o pedido na fila do dispositivo e decide o que acontece com a thread.
+    /// Usado pela operação de E/S e pelas leituras/escritas do sistema de arquivos (que usam o disco).
+    /// </summary>
+    private void PedirDispositivo(BlocoControleThread thread, Dispositivo dispositivo, bool bloqueante)
+    {
+        var modo = bloqueante ? "bloqueante" : "não bloqueante";
         Registrar("PEDIDO_ES", thread.Identificador,
             $"pedido {modo} ao {dispositivo.Nome} ({dispositivo.Tipo}); pedidos já na fila: {dispositivo.TamanhoFila}");
 
-        if (dispositivo.Enfileirar(new RequisicaoEs(thread, operacao.Bloqueante, Relogio)))
+        if (dispositivo.Enfileirar(new RequisicaoEs(thread, bloqueante, Relogio)))
             IniciarServicoEs(dispositivo);
 
-        if (operacao.Bloqueante)
+        if (bloqueante)
         {
             // Sai da CPU guardando o contexto e fica Bloqueada até a interrupção do dispositivo.
             Bloquear(thread, $"aguardando o {dispositivo.Nome}");
@@ -285,6 +296,32 @@ public sealed class MotorSimulacao
             // Não espera: segue para a próxima operação sem sair da CPU (sem espera ativa).
             ExecutarOperacaoAtual(thread);
         }
+    }
+
+    /// <summary>
+    /// Operação no sistema de arquivos. Os metadados (nó-i, diretórios, descritores) mudam na hora;
+    /// leitura e escrita com sucesso ainda precisam do disco, então geram um pedido bloqueante a ele.
+    /// Operação inválida é como uma chamada de sistema que devolve erro: registra e a thread segue.
+    /// </summary>
+    private void ExecutarOperacaoArquivo(BlocoControleThread thread, OperacaoArquivo operacao)
+    {
+        var processo = thread.Processo;
+        var resultado = Arquivos.Executar(processo, operacao, Relogio);
+        Cpu.Registradores!.ContadorPrograma++;
+        processo.ContadorProgramaLogico++;
+
+        if (!resultado.Sucesso)
+        {
+            Registrar("ERRO_ARQUIVO", thread.Identificador, $"{operacao.Acao}: {resultado.Mensagem}");
+            ExecutarOperacaoAtual(thread);
+            return;
+        }
+
+        Registrar("ARQUIVO", thread.Identificador, $"{operacao.Acao}: {resultado.Mensagem}");
+        if (resultado.UsaDisco)
+            PedirDispositivo(thread, _dispositivos["disco"], bloqueante: true);
+        else
+            ExecutarOperacaoAtual(thread);
     }
 
     /// <summary>O dispositivo começa a atender o pedido da vez e agenda a interrupção de conclusão.</summary>
@@ -388,6 +425,10 @@ public sealed class MotorSimulacao
                 var liberadas = Memoria.LiberarMolduras(processo);
                 if (liberadas > 0)
                     Registrar("LIBERACAO_MEMORIA", processo.Identificador, $"{liberadas} moldura(s) devolvida(s) à memória");
+
+                var fechados = Arquivos.FecharTodos(processo);
+                if (fechados > 0)
+                    Registrar("ARQUIVOS_FECHADOS", processo.Identificador, $"{fechados} descritor(es) que ficaram abertos foram fechados");
             }
         }
     }
