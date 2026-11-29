@@ -1,4 +1,4 @@
-﻿[0000] CONFIGURACAO     SIM    carga=workloads/memoria-belady.json algoritmo=fcfs quantum=4 troca=1 pagina=4 molduras=4 falta-pagina=5 disco=6 terminal=3 semente=42
+﻿[0000] CONFIGURACAO     SIM    carga=workloads/memoria-molduras.json algoritmo=fcfs quantum=4 troca=1 pagina=4 molduras=4 falta-pagina=5 disco=6 terminal=3 semente=42
 [0000] CHEGADA          P1     processo chegou (prioridade 1, 1 thread(s))
 [0000] ADMISSAO         T1     Novo -> Pronto: thread entrou na fila de prontos
 [0000] ESTADO_PROCESSO  P1     Novo -> Pronto: causado por ADMISSAO de T1

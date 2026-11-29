@@ -1,5 +1,5 @@
 {
-  "descricao": "Experimento 3: sequência de páginas 1,2,3,4,1,2,5,1,2,3,4,5 (página de 4 bytes: endereço = página x 4). Com FIFO, 3 molduras dão 9 faltas e 4 molduras dão 10 (anomalia de Belady).",
+  "descricao": "Experimento 3: sequência de páginas 1,2,3,4,1,2,5,1,2,3,4,5 (página de 4 bytes: endereço = página x 4), com páginas reutilizadas logo após serem carregadas. Com FIFO, 3 molduras dão 9 faltas e 4 molduras dão 10.",
   "processos": [
     {
       "identificador": "P1",

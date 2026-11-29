@@ -1,4 +1,4 @@
-﻿[0000] CONFIGURACAO     SIM    carga=workloads/memoria-belady.json algoritmo=fcfs quantum=4 troca=1 pagina=4 molduras=6 falta-pagina=5 disco=6 terminal=3 semente=42
+﻿[0000] CONFIGURACAO     SIM    carga=workloads/memoria-molduras.json algoritmo=fcfs quantum=4 troca=1 pagina=4 molduras=5 falta-pagina=5 disco=6 terminal=3 semente=42
 [0000] CHEGADA          P1     processo chegou (prioridade 1, 1 thread(s))
 [0000] ADMISSAO         T1     Novo -> Pronto: thread entrou na fila de prontos
 [0000] ESTADO_PROCESSO  P1     Novo -> Pronto: causado por ADMISSAO de T1
@@ -82,7 +82,7 @@ Retorno por processo -> P1: 32
 CPU (tempo total 32) -> carga útil: 1 (3.1 %) | troca de contexto: 6 (18.8 %) | ociosa: 25 (78.1 %)
 Dispositivo disco (Bloco) -> 0 pedido(s), ocupado 0 (0.0 %)
 Dispositivo terminal (Caractere) -> 0 pedido(s), ocupado 0 (0.0 %)
-Memória (6 molduras, página 4) -> 12 acesso(s), 5 falta(s) (41.7 %), 0 substituição(ões)
+Memória (5 molduras, página 4) -> 12 acesso(s), 5 falta(s) (41.7 %), 0 substituição(ões)
 Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de 64 (bloco de 4 B)
 Trocas de contexto: 6 (sobrecarga total 6)
 Throughput: 1 processo(s) em 32 = 0.031 por unidade de tempo

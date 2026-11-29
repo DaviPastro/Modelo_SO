@@ -241,7 +241,7 @@ Arquivos -> 14 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 8 d
 Trocas de contexto: 21 (sobrecarga total 21)
 Throughput: 5 processo(s) em 88 = 0.057 por unidade de tempo
 
-== exp3-belady-molduras1
+== exp3-molduras1
 Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
 T1     P1        0       1   74    1       0    60         1       74
 Médias -> espera: 0.00 | resposta: 1.00 | retorno: 74.00
@@ -254,7 +254,7 @@ Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de
 Trocas de contexto: 13 (sobrecarga total 13)
 Throughput: 1 processo(s) em 74 = 0.014 por unidade de tempo
 
-== exp3-belady-molduras2
+== exp3-molduras2
 Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
 T1     P1        0       1   74    1       0    60         1       74
 Médias -> espera: 0.00 | resposta: 1.00 | retorno: 74.00
@@ -267,7 +267,7 @@ Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de
 Trocas de contexto: 13 (sobrecarga total 13)
 Throughput: 1 processo(s) em 74 = 0.014 por unidade de tempo
 
-== exp3-belady-molduras3
+== exp3-molduras3
 Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
 T1     P1        0       1   56    1       0    45         1       56
 Médias -> espera: 0.00 | resposta: 1.00 | retorno: 56.00
@@ -280,7 +280,7 @@ Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de
 Trocas de contexto: 10 (sobrecarga total 10)
 Throughput: 1 processo(s) em 56 = 0.018 por unidade de tempo
 
-== exp3-belady-molduras4
+== exp3-molduras4
 Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
 T1     P1        0       1   62    1       0    50         1       62
 Médias -> espera: 0.00 | resposta: 1.00 | retorno: 62.00
@@ -293,7 +293,7 @@ Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de
 Trocas de contexto: 11 (sobrecarga total 11)
 Throughput: 1 processo(s) em 62 = 0.016 por unidade de tempo
 
-== exp3-belady-molduras5
+== exp3-molduras5
 Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
 T1     P1        0       1   32    1       0    25         1       32
 Médias -> espera: 0.00 | resposta: 1.00 | retorno: 32.00
@@ -306,7 +306,7 @@ Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de
 Trocas de contexto: 6 (sobrecarga total 6)
 Throughput: 1 processo(s) em 32 = 0.031 por unidade de tempo
 
-== exp3-belady-molduras6
+== exp3-molduras6
 Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
 T1     P1        0       1   32    1       0    25         1       32
 Médias -> espera: 0.00 | resposta: 1.00 | retorno: 32.00

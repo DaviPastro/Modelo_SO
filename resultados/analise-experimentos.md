@@ -75,7 +75,7 @@ Médias por thread; "CPU útil / troca / ociosa" em % do tempo total.
 
 ## Experimento 3 — Número de molduras × faltas de página (FIFO)
 
-Carga `memoria-belady.json`: um processo acessa as páginas 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 (12 acessos).
+Carga `memoria-molduras.json`: um processo acessa as páginas 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 (12 acessos).
 Varia apenas o número de molduras.
 
 | Molduras | Faltas | Taxa de faltas | Substituições | Tempo bloqueado | Tempo total |
@@ -91,9 +91,9 @@ Os valores coincidem com o cálculo manual da política FIFO para essa sequênci
 
 **Interpretação**
 
-- **Anomalia de Belady:** com 4 molduras o FIFO comete **mais** faltas (10) do que com 3 (9). O FIFO escolhe a vítima
+- **Mais molduras, mais faltas:** com 4 molduras o FIFO comete **mais** faltas (10) do que com 3 (9). O FIFO escolhe a vítima
   pela **ordem de carga**, sem olhar o uso: com 4 molduras, as páginas 1 e 2 — que voltam a ser usadas logo — são
-  expulsas justamente antes de serem necessárias. Algoritmos que consideram o uso (como LRU) não têm essa anomalia.
+  expulsas justamente antes de serem necessárias. Algoritmos que consideram o uso (como o LRU) evitam esse problema.
 - **Com 5 molduras** todas as 5 páginas distintas cabem: só ocorrem as 5 faltas obrigatórias (a primeira carga de
   cada página) e nenhuma substituição. Mais molduras a partir daí não ajudam (6 = 5).
 - **Custo no tempo:** cada falta bloqueia a thread por 5 unidades e exige uma nova troca de contexto

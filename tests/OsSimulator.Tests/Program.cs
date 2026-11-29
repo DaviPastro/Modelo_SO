@@ -48,7 +48,7 @@ var testes = new (string Nome, Action Executar)[]
     // Etapa 7 — integração com as cargas da pasta workloads
     ("Integração: as 3 cargas terminam com as 3 políticas, sem operações inválidas", CargasCompletasTerminam),
     ("Integração: carga mista com a mesma configuração gera o mesmo log", CargaMistaDeterministica),
-    ("Integração: FIFO com 3 e 4 molduras reproduz a anomalia de Belady", AnomaliaDeBelady),
+    ("Integração: FIFO com 4 molduras gera mais faltas que com 3 na carga de memória", FifoMaisMoldurasMaisFaltas),
 };
 
 var falhas = 0;
@@ -648,11 +648,11 @@ static void CargaMistaDeterministica()
     }
 }
 
-static void AnomaliaDeBelady()
+static void FifoMaisMoldurasMaisFaltas()
 {
     // Sequência 1,2,3,4,1,2,5,1,2,3,4,5 — calculada à mão: FIFO com 3 molduras = 9 faltas; com 4 = 10.
-    var com3 = SimularArquivo("memoria-belady.json", new ConfiguracaoSimulacao { NumeroMolduras = 3 }).Motor.Memoria;
-    var com4 = SimularArquivo("memoria-belady.json", new ConfiguracaoSimulacao { NumeroMolduras = 4 }).Motor.Memoria;
+    var com3 = SimularArquivo("memoria-molduras.json", new ConfiguracaoSimulacao { NumeroMolduras = 3 }).Motor.Memoria;
+    var com4 = SimularArquivo("memoria-molduras.json", new ConfiguracaoSimulacao { NumeroMolduras = 4 }).Motor.Memoria;
     Assert(com3.Faltas == 9, $"Com 3 molduras deveriam ser 9 faltas, mas foram {com3.Faltas}.");
     Assert(com4.Faltas == 10, $"Com 4 molduras deveriam ser 10 faltas, mas foram {com4.Faltas}.");
 }

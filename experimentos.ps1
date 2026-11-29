@@ -36,7 +36,7 @@ foreach ($quantum in 1, 2, 4, 8, 16) {
 
 Write-Host "Experimento 3: número de molduras (FIFO)"
 foreach ($molduras in 1..6) {
-    Rodar "exp3-belady-molduras$molduras" @("--carga", "workloads/memoria-belady.json", "--molduras", "$molduras")
+    Rodar "exp3-molduras$molduras" @("--carga", "workloads/memoria-molduras.json", "--molduras", "$molduras")
 }
 
 # Junta só as linhas de métricas de todas as execuções em um arquivo

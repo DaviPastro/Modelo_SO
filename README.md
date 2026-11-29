@@ -37,7 +37,7 @@ Documentação: diagrama de classes em [`UML/diagrama-classes.png`](UML/diagrama
 ## 2. Instalação e compilação
 
 ```bash
-git clone <url-do-repositório>
+git clone https://github.com/DaviPastro/Modelo_SO.git
 cd Modelo_SO
 dotnet build
 ```
@@ -62,7 +62,7 @@ Os testes cobrem: fila de eventos e determinismo, transições de estado, troca 
 configuração, FCFS, Round Robin (término de quantum, preempção e restauração do contexto), prioridades (ordenação e
 desempate), bloqueio e desbloqueio por E/S, fila do dispositivo, E/S não bloqueante, tradução de endereços, falta de
 página, substituição FIFO, operações de arquivo (inclusive as inválidas), alocação encadeada e três testes de
-integração com as cargas da pasta `workloads/` (incluindo a anomalia de Belady).
+integração com as cargas da pasta `workloads/` (incluindo o experimento de memória com FIFO).
 
 ## 4. Execução
 
@@ -102,7 +102,7 @@ dotnet run --project src/OsSimulator.Cli -- --carga workloads/carga-mista.json -
 dotnet run --project src/OsSimulator.Cli -- --carga workloads/carga-es.json --algoritmo prioridade
 
 # Memória com apenas 3 molduras
-dotnet run --project src/OsSimulator.Cli -- --carga workloads/memoria-belady.json --molduras 3
+dotnet run --project src/OsSimulator.Cli -- --carga workloads/memoria-molduras.json --molduras 3
 ```
 
 ### Saída
@@ -165,7 +165,7 @@ pelo menos uma thread por processo e uma operação por thread. Prioridade: **me
 | `carga-cpu.json` | Carga **limitada por CPU** (surtos longos, quase sem E/S). |
 | `carga-es.json` | Carga **limitada por E/S** (surtos curtos entre pedidos ao disco e ao terminal). |
 | `carga-mista.json` | Carga **mista** (cálculo, interativa, memória e arquivos). |
-| `memoria-belady.json` | Experimento de memória: páginas 1,2,3,4,1,2,5,1,2,3,4,5. |
+| `memoria-molduras.json` | Experimento de memória: páginas 1,2,3,4,1,2,5,1,2,3,4,5. |
 | `fcfs-basico.json`, `es-basico.json`, `memoria-basico.json`, `arquivos-basico.json` | Cargas pequenas de **verificação manual** (abaixo). |
 
 ### Cargas de verificação manual (com os parâmetros padrão)
@@ -193,7 +193,7 @@ Compila em Release, executa as 20 configurações e grava cada saída em `result
 |---|---|---|---|
 | 1 — Políticas | `carga-cpu`, `carga-es`, `carga-mista` | `fcfs`, `rr` (q=4), `prioridade` | demais parâmetros padrão |
 | 2 — Quantum | `carga-mista` | RR com quantum 1, 2, 4, 8, 16 | demais parâmetros padrão |
-| 3 — Memória | `memoria-belady` | 1 a 6 molduras | demais parâmetros padrão |
+| 3 — Memória | `memoria-molduras` | 1 a 6 molduras | demais parâmetros padrão |
 
 ## 8. Estrutura do repositório
 
