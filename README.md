@@ -18,8 +18,8 @@ guiado por eventos** e modela:
 - **Sistema de arquivos**: árvore de diretórios, nó-i simplificado, alocação **encadeada**, tabela global de arquivos abertos e descritores por processo;
 - **Log** de todos os eventos e **métricas** ao final de cada execução.
 
-Documentação: diagrama de classes em [`UML/diagrama-classes.png`](UML/diagrama-classes.png) e relatório técnico em
-[`docs/Relatorio_Tecnico_OsSimulator.pdf`](docs/Relatorio_Tecnico_OsSimulator.pdf).
+Documentação: diagrama de classes em [`UML/diagrama-classes.png`](UML/diagrama-classes.png) e relatório técnico
+(artigo no padrão IEEE) em [`docs/artigo/`](<docs/artigo/OsSimulator Simulador didático de Sistema Operacional.pdf>).
 
 ---
 
@@ -206,6 +206,6 @@ Modelo_SO/
 ├── workloads/                # cargas de trabalho
 ├── resultados/               # saídas e análise dos experimentos
 ├── UML/                      # diagrama de classes (final .png/.svg/.dot; preliminar .jpg)
-├── docs/                     # relatório técnico (PDF e fonte HTML)
+├── docs/artigo/              # relatório técnico (artigo em PDF) e suas figuras
 └── experimentos.ps1          # reprodução dos experimentos
 ```
