@@ -45,6 +45,10 @@ var testes = new (string Nome, Action Executar)[]
     ("Erro de arquivo não interrompe a thread", ErroDeArquivoNaoInterrompe),
     ("Descritores abertos são fechados quando o processo termina", DescritoresFechadosAoTerminar),
     ("Leitor rejeita caminho de arquivo relativo", LeitorRejeitaCaminhoRelativo),
+    // Etapa 7 — integração com as cargas da pasta workloads
+    ("Integração: as 3 cargas terminam com as 3 políticas, sem operações inválidas", CargasCompletasTerminam),
+    ("Integração: carga mista com a mesma configuração gera o mesmo log", CargaMistaDeterministica),
+    ("Integração: FIFO com 3 e 4 molduras reproduz a anomalia de Belady", AnomaliaDeBelady),
 };
 
 var falhas = 0;
@@ -620,7 +624,58 @@ static void LeitorRejeitaCaminhoRelativo()
     }
 }
 
+// ------------------------------------------------------------------ testes da etapa 7 (integração)
+
+static void CargasCompletasTerminam()
+{
+    foreach (var arquivo in new[] { "carga-cpu.json", "carga-es.json", "carga-mista.json" })
+    foreach (var algoritmo in new[] { "fcfs", "rr", "prioridade" })
+    {
+        var (carga, motor) = SimularArquivo(arquivo, new ConfiguracaoSimulacao { Algoritmo = algoritmo });
+        Assert(carga.Processos.All(p => p.Estado == EstadoProcesso.Finalizado), $"{arquivo} com {algoritmo}: nem todos os processos terminaram.");
+        Assert(motor.Arquivos.OperacoesInvalidas == 0, $"{arquivo} com {algoritmo}: houve operação de arquivo inválida.");
+    }
+}
+
+static void CargaMistaDeterministica()
+{
+    foreach (var algoritmo in new[] { "fcfs", "rr", "prioridade" })
+    {
+        var configuracao = new ConfiguracaoSimulacao { Algoritmo = algoritmo, Semente = 7 };
+        var primeira = SimularArquivo("carga-mista.json", configuracao).Motor.Registro;
+        var segunda = SimularArquivo("carga-mista.json", configuracao).Motor.Registro;
+        Assert(primeira.SequenceEqual(segunda), $"Com {algoritmo}, duas execuções iguais geraram logs diferentes.");
+    }
+}
+
+static void AnomaliaDeBelady()
+{
+    // Sequência 1,2,3,4,1,2,5,1,2,3,4,5 — calculada à mão: FIFO com 3 molduras = 9 faltas; com 4 = 10.
+    var com3 = SimularArquivo("memoria-belady.json", new ConfiguracaoSimulacao { NumeroMolduras = 3 }).Motor.Memoria;
+    var com4 = SimularArquivo("memoria-belady.json", new ConfiguracaoSimulacao { NumeroMolduras = 4 }).Motor.Memoria;
+    Assert(com3.Faltas == 9, $"Com 3 molduras deveriam ser 9 faltas, mas foram {com3.Faltas}.");
+    Assert(com4.Faltas == 10, $"Com 4 molduras deveriam ser 10 faltas, mas foram {com4.Faltas}.");
+}
+
 // ------------------------------------------------------------------ auxiliares
+
+// Procura a pasta "workloads" subindo a partir da pasta do executável dos testes.
+static string CaminhoCarga(string nome)
+{
+    var pasta = new DirectoryInfo(AppContext.BaseDirectory);
+    while (pasta is not null && !Directory.Exists(Path.Combine(pasta.FullName, "workloads")))
+        pasta = pasta.Parent;
+    if (pasta is null) throw new InvalidOperationException("Pasta 'workloads' não encontrada.");
+    return Path.Combine(pasta.FullName, "workloads", nome);
+}
+
+static (CargaTrabalho Carga, MotorSimulacao Motor) SimularArquivo(string arquivo, ConfiguracaoSimulacao configuracao)
+{
+    var carga = LeitorCargaTrabalho.Ler(CaminhoCarga(arquivo));
+    var motor = new MotorSimulacao(FabricaEscalonador.Criar(configuracao), configuracao);
+    motor.Executar(carga);
+    return (carga, motor);
+}
 
 static MotorSimulacao CriarMotor(int custoTroca) => CriarMotorCom(new EscalonadorFcfs(), custoTroca);
 

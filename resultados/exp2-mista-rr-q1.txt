@@ -1,0 +1,648 @@
+﻿[0000] CONFIGURACAO     SIM    carga=workloads/carga-mista.json algoritmo=rr quantum=1 troca=1 pagina=4 molduras=4 falta-pagina=5 disco=6 terminal=3 semente=42
+[0000] CHEGADA          P1     processo chegou (prioridade 3, 2 thread(s))
+[0000] ADMISSAO         T1     Novo -> Pronto: thread entrou na fila de prontos
+[0000] ESTADO_PROCESSO  P1     Novo -> Pronto: causado por ADMISSAO de T1
+[0000] ADMISSAO         T2     Novo -> Pronto: thread entrou na fila de prontos
+[0000] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0001] CHEGADA          P2     processo chegou (prioridade 1, 1 thread(s))
+[0001] ADMISSAO         T3     Novo -> Pronto: thread entrou na fila de prontos
+[0001] ESTADO_PROCESSO  P2     Novo -> Pronto: causado por ADMISSAO de T3
+[0001] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0001] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0001] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0001] FALTA_PAGINA     T1     lógico 0 = página 0 (ausente); atendimento leva 5
+[0001] BLOQUEIO         T1     Executando -> Bloqueado: aguardando a página 0
+[0001] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por BLOQUEIO de T1
+[0001] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0002] CHEGADA          P3     processo chegou (prioridade 2, 1 thread(s))
+[0002] ADMISSAO         T4     Novo -> Pronto: thread entrou na fila de prontos
+[0002] ESTADO_PROCESSO  P3     Novo -> Pronto: causado por ADMISSAO de T4
+[0002] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0002] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0002] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0002] FALTA_PAGINA     T2     lógico 12 = página 3 (ausente); atendimento leva 5
+[0002] BLOQUEIO         T2     Executando -> Bloqueado: aguardando a página 3
+[0002] ESTADO_PROCESSO  P1     Executando -> Bloqueado: causado por BLOQUEIO de T2
+[0002] INICIO_TROCA     T3     CPU carregando o contexto da thread (custo 1)
+[0003] CHEGADA          P4     processo chegou (prioridade 1, 1 thread(s))
+[0003] ADMISSAO         T5     Novo -> Pronto: thread entrou na fila de prontos
+[0003] ESTADO_PROCESSO  P4     Novo -> Pronto: causado por ADMISSAO de T5
+[0003] FIM_TROCA        T3     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0003] DESPACHO         T3     Pronto -> Executando: thread assumiu a CPU
+[0003] ESTADO_PROCESSO  P2     Pronto -> Executando: causado por DESPACHO de T3
+[0003] ARQUIVO          T3     CriarDiretorio: diretório '/home' criado (nó-i 1, permissões rw)
+[0003] ARQUIVO          T3     Criar: arquivo '/home/texto.txt' criado (nó-i 2, permissões rw)
+[0003] ARQUIVO          T3     Abrir: '/home/texto.txt' aberto em modo rw: descritor 0 de P2 (entradas na tabela global: 1)
+[0003] EXECUCAO_CPU     T3     executando surto de CPU por 1 unidade(s)
+[0004] FIM_SURTO_CPU    T3     surto concluído (PC agora = 4)
+[0004] ARQUIVO          T3     Escrever: descritor 0: escreveu 12 byte(s) em '/home/texto.txt' (posição 0 -> 12, tamanho 12); blocos [0, 1, 2] (cadeia: 0 -> 1 -> 2; 0 ponteiro(s) seguido(s) até o primeiro bloco usado)
+[0004] PEDIDO_ES        T3     pedido bloqueante ao disco (Bloco); disco livre; pedidos esperando na fila: 0
+[0004] INICIO_ES        disco  atendendo T3 por 6 unidade(s)
+[0004] BLOQUEIO         T3     Executando -> Bloqueado: aguardando o disco
+[0004] ESTADO_PROCESSO  P2     Executando -> Bloqueado: causado por BLOQUEIO de T3
+[0004] INICIO_TROCA     T4     CPU carregando o contexto da thread (custo 1)
+[0005] CHEGADA          P5     processo chegou (prioridade 4, 1 thread(s))
+[0005] ADMISSAO         T6     Novo -> Pronto: thread entrou na fila de prontos
+[0005] ESTADO_PROCESSO  P5     Novo -> Pronto: causado por ADMISSAO de T6
+[0005] FIM_TROCA        T4     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0005] DESPACHO         T4     Pronto -> Executando: thread assumiu a CPU
+[0005] ESTADO_PROCESSO  P3     Pronto -> Executando: causado por DESPACHO de T4
+[0005] EXECUCAO_CPU     T4     executando fatia de 1 de um surto que ainda precisa de 2
+[0006] CARGA_PAGINA     P1     página 0 carregada na moldura 0
+[0006] DESBLOQUEIO      T1     Bloqueado -> Pronto: página 0 disponível na memória
+[0006] ESTADO_PROCESSO  P1     Bloqueado -> Pronto: causado por DESBLOQUEIO de T1
+[0006] FIM_QUANTUM      T4     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=1)
+[0006] PREEMPCAO        T4     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0006] ESTADO_PROCESSO  P3     Executando -> Pronto: causado por PREEMPCAO de T4
+[0006] INICIO_TROCA     T5     CPU carregando o contexto da thread (custo 1)
+[0007] CARGA_PAGINA     P1     página 3 carregada na moldura 1
+[0007] DESBLOQUEIO      T2     Bloqueado -> Pronto: página 3 disponível na memória
+[0007] FIM_TROCA        T5     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0007] DESPACHO         T5     Pronto -> Executando: thread assumiu a CPU
+[0007] ESTADO_PROCESSO  P4     Pronto -> Executando: causado por DESPACHO de T5
+[0007] EXECUCAO_CPU     T5     executando surto de CPU por 1 unidade(s)
+[0008] FIM_SURTO_CPU    T5     surto concluído (PC agora = 1)
+[0008] PEDIDO_ES        T5     pedido bloqueante ao terminal (Caractere); terminal livre; pedidos esperando na fila: 0
+[0008] INICIO_ES        terminal atendendo T5 por 3 unidade(s)
+[0008] BLOQUEIO         T5     Executando -> Bloqueado: aguardando o terminal
+[0008] ESTADO_PROCESSO  P4     Executando -> Bloqueado: causado por BLOQUEIO de T5
+[0008] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0009] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0009] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0009] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0009] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 15
+[0010] INTERRUPCAO      disco  operação de T3 concluída
+[0010] DESBLOQUEIO      T3     Bloqueado -> Pronto: disco concluiu a operação
+[0010] ESTADO_PROCESSO  P2     Bloqueado -> Pronto: causado por DESBLOQUEIO de T3
+[0010] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=14)
+[0010] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0010] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0010] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0011] INTERRUPCAO      terminal operação de T5 concluída
+[0011] DESBLOQUEIO      T5     Bloqueado -> Pronto: terminal concluiu a operação
+[0011] ESTADO_PROCESSO  P4     Bloqueado -> Pronto: causado por DESBLOQUEIO de T5
+[0011] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0011] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0011] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0011] ACESSO_MEMORIA   T1     acerto: lógico 0 = página 0 + deslocamento 0 -> moldura 0 -> físico 0
+[0011] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 8
+[0012] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=7)
+[0012] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0012] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0012] INICIO_TROCA     T4     CPU carregando o contexto da thread (custo 1)
+[0013] FIM_TROCA        T4     contexto restaurado da pilha lógica (PC=0, restante=1)
+[0013] DESPACHO         T4     Pronto -> Executando: thread assumiu a CPU
+[0013] ESTADO_PROCESSO  P3     Pronto -> Executando: causado por DESPACHO de T4
+[0013] EXECUCAO_CPU     T4     executando surto de CPU por 1 unidade(s)
+[0014] FIM_SURTO_CPU    T4     surto concluído (PC agora = 1)
+[0014] ARQUIVO          T4     Criar: arquivo '/dados.bin' criado (nó-i 3, permissões rw)
+[0014] ARQUIVO          T4     Abrir: '/dados.bin' aberto em modo rw: descritor 0 de P3 (entradas na tabela global: 2)
+[0014] ARQUIVO          T4     Escrever: descritor 0: escreveu 20 byte(s) em '/dados.bin' (posição 0 -> 20, tamanho 20); blocos [3, 4, 5, 6, 7] (cadeia: 3 -> 4 -> 5 -> 6 -> 7; 0 ponteiro(s) seguido(s) até o primeiro bloco usado)
+[0014] PEDIDO_ES        T4     pedido bloqueante ao disco (Bloco); disco livre; pedidos esperando na fila: 0
+[0014] INICIO_ES        disco  atendendo T4 por 6 unidade(s)
+[0014] BLOQUEIO         T4     Executando -> Bloqueado: aguardando o disco
+[0014] ESTADO_PROCESSO  P3     Executando -> Bloqueado: causado por BLOQUEIO de T4
+[0014] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0015] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0015] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0015] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0015] ACESSO_MEMORIA   T2     acerto: lógico 12 = página 3 + deslocamento 0 -> moldura 1 -> físico 4
+[0015] EXECUCAO_CPU     T2     executando fatia de 1 de um surto que ainda precisa de 7
+[0016] FIM_QUANTUM      T2     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=6)
+[0016] PREEMPCAO        T2     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0016] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T2
+[0016] INICIO_TROCA     T3     CPU carregando o contexto da thread (custo 1)
+[0017] FIM_TROCA        T3     contexto restaurado da pilha lógica (PC=5, restante=0)
+[0017] DESPACHO         T3     Pronto -> Executando: thread assumiu a CPU
+[0017] ESTADO_PROCESSO  P2     Pronto -> Executando: causado por DESPACHO de T3
+[0017] EXECUCAO_CPU     T3     executando surto de CPU por 1 unidade(s)
+[0018] FIM_SURTO_CPU    T3     surto concluído (PC agora = 6)
+[0018] PEDIDO_ES        T3     pedido bloqueante ao terminal (Caractere); terminal livre; pedidos esperando na fila: 0
+[0018] INICIO_ES        terminal atendendo T3 por 3 unidade(s)
+[0018] BLOQUEIO         T3     Executando -> Bloqueado: aguardando o terminal
+[0018] ESTADO_PROCESSO  P2     Executando -> Bloqueado: causado por BLOQUEIO de T3
+[0018] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0019] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=14)
+[0019] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0019] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0019] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 14
+[0020] INTERRUPCAO      disco  operação de T4 concluída
+[0020] DESBLOQUEIO      T4     Bloqueado -> Pronto: disco concluiu a operação
+[0020] ESTADO_PROCESSO  P3     Bloqueado -> Pronto: causado por DESBLOQUEIO de T4
+[0020] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=13)
+[0020] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0020] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0020] INICIO_TROCA     T5     CPU carregando o contexto da thread (custo 1)
+[0021] INTERRUPCAO      terminal operação de T3 concluída
+[0021] DESBLOQUEIO      T3     Bloqueado -> Pronto: terminal concluiu a operação
+[0021] ESTADO_PROCESSO  P2     Bloqueado -> Pronto: causado por DESBLOQUEIO de T3
+[0021] FIM_TROCA        T5     contexto restaurado da pilha lógica (PC=2, restante=0)
+[0021] DESPACHO         T5     Pronto -> Executando: thread assumiu a CPU
+[0021] ESTADO_PROCESSO  P4     Pronto -> Executando: causado por DESPACHO de T5
+[0021] EXECUCAO_CPU     T5     executando surto de CPU por 1 unidade(s)
+[0022] FIM_SURTO_CPU    T5     surto concluído (PC agora = 3)
+[0022] PEDIDO_ES        T5     pedido bloqueante ao terminal (Caractere); terminal livre; pedidos esperando na fila: 0
+[0022] INICIO_ES        terminal atendendo T5 por 3 unidade(s)
+[0022] BLOQUEIO         T5     Executando -> Bloqueado: aguardando o terminal
+[0022] ESTADO_PROCESSO  P4     Executando -> Bloqueado: causado por BLOQUEIO de T5
+[0022] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0023] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=1, restante=7)
+[0023] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0023] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0023] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 7
+[0024] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=6)
+[0024] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0024] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0024] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0025] INTERRUPCAO      terminal operação de T5 concluída
+[0025] DESBLOQUEIO      T5     Bloqueado -> Pronto: terminal concluiu a operação
+[0025] ESTADO_PROCESSO  P4     Bloqueado -> Pronto: causado por DESBLOQUEIO de T5
+[0025] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=1, restante=6)
+[0025] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0025] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0025] EXECUCAO_CPU     T2     executando fatia de 1 de um surto que ainda precisa de 6
+[0026] FIM_QUANTUM      T2     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=5)
+[0026] PREEMPCAO        T2     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0026] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T2
+[0026] INICIO_TROCA     T4     CPU carregando o contexto da thread (custo 1)
+[0027] FIM_TROCA        T4     contexto restaurado da pilha lógica (PC=4, restante=0)
+[0027] DESPACHO         T4     Pronto -> Executando: thread assumiu a CPU
+[0027] ESTADO_PROCESSO  P3     Pronto -> Executando: causado por DESPACHO de T4
+[0027] EXECUCAO_CPU     T4     executando surto de CPU por 1 unidade(s)
+[0028] FIM_SURTO_CPU    T4     surto concluído (PC agora = 5)
+[0028] ARQUIVO          T4     Fechar: descritor 0 ('/dados.bin') fechado (entradas na tabela global: 1)
+[0028] ARQUIVO          T4     Abrir: '/dados.bin' aberto em modo r: descritor 0 de P3 (entradas na tabela global: 2)
+[0028] ARQUIVO          T4     Ler: descritor 0: leu 8 byte(s) de '/dados.bin' (posição 0 -> 8); blocos [3, 4] (cadeia: 3 -> 4 -> 5 -> 6 -> 7; 0 ponteiro(s) seguido(s) até o primeiro bloco usado)
+[0028] PEDIDO_ES        T4     pedido bloqueante ao disco (Bloco); disco livre; pedidos esperando na fila: 0
+[0028] INICIO_ES        disco  atendendo T4 por 6 unidade(s)
+[0028] BLOQUEIO         T4     Executando -> Bloqueado: aguardando o disco
+[0028] ESTADO_PROCESSO  P3     Executando -> Bloqueado: causado por BLOQUEIO de T4
+[0028] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0029] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=13)
+[0029] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0029] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0029] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 13
+[0030] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=12)
+[0030] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0030] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0030] INICIO_TROCA     T3     CPU carregando o contexto da thread (custo 1)
+[0031] FIM_TROCA        T3     contexto restaurado da pilha lógica (PC=7, restante=0)
+[0031] DESPACHO         T3     Pronto -> Executando: thread assumiu a CPU
+[0031] ESTADO_PROCESSO  P2     Pronto -> Executando: causado por DESPACHO de T3
+[0031] EXECUCAO_CPU     T3     executando surto de CPU por 1 unidade(s)
+[0032] FIM_SURTO_CPU    T3     surto concluído (PC agora = 8)
+[0032] ARQUIVO          T3     Fechar: descritor 0 ('/home/texto.txt') fechado (entradas na tabela global: 1)
+[0032] ARQUIVO          T3     Listar: conteúdo de '/home': texto.txt (12 B, 3 bloco(s), rw)
+[0032] FINALIZACAO      T3     Executando -> Finalizado: todas as operações foram concluídas
+[0032] FIM_PROCESSO     P2     Executando -> Finalizado: causado por FINALIZACAO de T3
+[0032] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0033] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=1, restante=6)
+[0033] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0033] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0033] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 6
+[0034] INTERRUPCAO      disco  operação de T4 concluída
+[0034] DESBLOQUEIO      T4     Bloqueado -> Pronto: disco concluiu a operação
+[0034] ESTADO_PROCESSO  P3     Bloqueado -> Pronto: causado por DESBLOQUEIO de T4
+[0034] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=5)
+[0034] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0034] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0034] INICIO_TROCA     T5     CPU carregando o contexto da thread (custo 1)
+[0035] FIM_TROCA        T5     contexto restaurado da pilha lógica (PC=4, restante=0)
+[0035] DESPACHO         T5     Pronto -> Executando: thread assumiu a CPU
+[0035] ESTADO_PROCESSO  P4     Pronto -> Executando: causado por DESPACHO de T5
+[0035] EXECUCAO_CPU     T5     executando surto de CPU por 1 unidade(s)
+[0036] FIM_SURTO_CPU    T5     surto concluído (PC agora = 5)
+[0036] FALTA_PAGINA     T5     lógico 0 = página 0 (ausente); atendimento leva 5
+[0036] BLOQUEIO         T5     Executando -> Bloqueado: aguardando a página 0
+[0036] ESTADO_PROCESSO  P4     Executando -> Bloqueado: causado por BLOQUEIO de T5
+[0036] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0037] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=1, restante=5)
+[0037] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0037] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0037] EXECUCAO_CPU     T2     executando fatia de 1 de um surto que ainda precisa de 5
+[0038] FIM_QUANTUM      T2     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=4)
+[0038] PREEMPCAO        T2     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0038] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T2
+[0038] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0039] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=12)
+[0039] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0039] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0039] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 12
+[0040] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=11)
+[0040] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0040] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0040] INICIO_TROCA     T4     CPU carregando o contexto da thread (custo 1)
+[0041] CARGA_PAGINA     P4     página 0 carregada na moldura 2
+[0041] DESBLOQUEIO      T5     Bloqueado -> Pronto: página 0 disponível na memória
+[0041] ESTADO_PROCESSO  P4     Bloqueado -> Pronto: causado por DESBLOQUEIO de T5
+[0041] FIM_TROCA        T4     contexto restaurado da pilha lógica (PC=8, restante=0)
+[0041] DESPACHO         T4     Pronto -> Executando: thread assumiu a CPU
+[0041] ESTADO_PROCESSO  P3     Pronto -> Executando: causado por DESPACHO de T4
+[0041] EXECUCAO_CPU     T4     executando fatia de 1 de um surto que ainda precisa de 2
+[0042] FIM_QUANTUM      T4     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=8, restante=1)
+[0042] PREEMPCAO        T4     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0042] ESTADO_PROCESSO  P3     Executando -> Pronto: causado por PREEMPCAO de T4
+[0042] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0043] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=1, restante=5)
+[0043] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0043] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0043] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 5
+[0044] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=4)
+[0044] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0044] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0044] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0045] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=1, restante=4)
+[0045] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0045] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0045] EXECUCAO_CPU     T2     executando fatia de 1 de um surto que ainda precisa de 4
+[0046] FIM_QUANTUM      T2     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=3)
+[0046] PREEMPCAO        T2     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0046] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T2
+[0046] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0047] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=11)
+[0047] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0047] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0047] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 11
+[0048] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=10)
+[0048] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0048] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0048] INICIO_TROCA     T5     CPU carregando o contexto da thread (custo 1)
+[0049] FIM_TROCA        T5     contexto restaurado da pilha lógica (PC=5, restante=0)
+[0049] DESPACHO         T5     Pronto -> Executando: thread assumiu a CPU
+[0049] ESTADO_PROCESSO  P4     Pronto -> Executando: causado por DESPACHO de T5
+[0049] ACESSO_MEMORIA   T5     acerto: lógico 0 = página 0 + deslocamento 0 -> moldura 2 -> físico 8
+[0049] EXECUCAO_CPU     T5     executando surto de CPU por 1 unidade(s)
+[0050] FIM_SURTO_CPU    T5     surto concluído (PC agora = 7)
+[0050] PEDIDO_ES        T5     pedido bloqueante ao terminal (Caractere); terminal livre; pedidos esperando na fila: 0
+[0050] INICIO_ES        terminal atendendo T5 por 3 unidade(s)
+[0050] BLOQUEIO         T5     Executando -> Bloqueado: aguardando o terminal
+[0050] ESTADO_PROCESSO  P4     Executando -> Bloqueado: causado por BLOQUEIO de T5
+[0050] INICIO_TROCA     T4     CPU carregando o contexto da thread (custo 1)
+[0051] FIM_TROCA        T4     contexto restaurado da pilha lógica (PC=8, restante=1)
+[0051] DESPACHO         T4     Pronto -> Executando: thread assumiu a CPU
+[0051] ESTADO_PROCESSO  P3     Pronto -> Executando: causado por DESPACHO de T4
+[0051] EXECUCAO_CPU     T4     executando surto de CPU por 1 unidade(s)
+[0052] FIM_SURTO_CPU    T4     surto concluído (PC agora = 9)
+[0052] ARQUIVO          T4     Ler: descritor 0: leu 8 byte(s) de '/dados.bin' (posição 8 -> 16); blocos [5, 6] (cadeia: 3 -> 4 -> 5 -> 6 -> 7; 2 ponteiro(s) seguido(s) até o primeiro bloco usado)
+[0052] PEDIDO_ES        T4     pedido bloqueante ao disco (Bloco); disco livre; pedidos esperando na fila: 0
+[0052] INICIO_ES        disco  atendendo T4 por 6 unidade(s)
+[0052] BLOQUEIO         T4     Executando -> Bloqueado: aguardando o disco
+[0052] ESTADO_PROCESSO  P3     Executando -> Bloqueado: causado por BLOQUEIO de T4
+[0052] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0053] INTERRUPCAO      terminal operação de T5 concluída
+[0053] DESBLOQUEIO      T5     Bloqueado -> Pronto: terminal concluiu a operação
+[0053] ESTADO_PROCESSO  P4     Bloqueado -> Pronto: causado por DESBLOQUEIO de T5
+[0053] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=1, restante=4)
+[0053] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0053] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0053] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 4
+[0054] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=3)
+[0054] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0054] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0054] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0055] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=1, restante=3)
+[0055] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0055] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0055] EXECUCAO_CPU     T2     executando fatia de 1 de um surto que ainda precisa de 3
+[0056] FIM_QUANTUM      T2     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=2)
+[0056] PREEMPCAO        T2     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0056] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T2
+[0056] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0057] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=10)
+[0057] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0057] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0057] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 10
+[0058] INTERRUPCAO      disco  operação de T4 concluída
+[0058] DESBLOQUEIO      T4     Bloqueado -> Pronto: disco concluiu a operação
+[0058] ESTADO_PROCESSO  P3     Bloqueado -> Pronto: causado por DESBLOQUEIO de T4
+[0058] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=9)
+[0058] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0058] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0058] INICIO_TROCA     T5     CPU carregando o contexto da thread (custo 1)
+[0059] FIM_TROCA        T5     contexto restaurado da pilha lógica (PC=8, restante=0)
+[0059] DESPACHO         T5     Pronto -> Executando: thread assumiu a CPU
+[0059] ESTADO_PROCESSO  P4     Pronto -> Executando: causado por DESPACHO de T5
+[0059] EXECUCAO_CPU     T5     executando surto de CPU por 1 unidade(s)
+[0060] FIM_SURTO_CPU    T5     surto concluído (PC agora = 9)
+[0060] FINALIZACAO      T5     Executando -> Finalizado: todas as operações foram concluídas
+[0060] FIM_PROCESSO     P4     Executando -> Finalizado: causado por FINALIZACAO de T5
+[0060] LIBERACAO_MEMORIA P4     1 moldura(s) devolvida(s) à memória
+[0060] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0061] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=1, restante=3)
+[0061] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0061] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0061] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 3
+[0062] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=2)
+[0062] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0062] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0062] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0063] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=1, restante=2)
+[0063] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0063] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0063] EXECUCAO_CPU     T2     executando fatia de 1 de um surto que ainda precisa de 2
+[0064] FIM_QUANTUM      T2     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=1)
+[0064] PREEMPCAO        T2     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0064] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T2
+[0064] INICIO_TROCA     T4     CPU carregando o contexto da thread (custo 1)
+[0065] FIM_TROCA        T4     contexto restaurado da pilha lógica (PC=10, restante=0)
+[0065] DESPACHO         T4     Pronto -> Executando: thread assumiu a CPU
+[0065] ESTADO_PROCESSO  P3     Pronto -> Executando: causado por DESPACHO de T4
+[0065] ARQUIVO          T4     Fechar: descritor 0 ('/dados.bin') fechado (entradas na tabela global: 0)
+[0065] FINALIZACAO      T4     Executando -> Finalizado: todas as operações foram concluídas
+[0065] FIM_PROCESSO     P3     Executando -> Finalizado: causado por FINALIZACAO de T4
+[0065] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0066] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=9)
+[0066] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0066] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0066] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 9
+[0067] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=8)
+[0067] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0067] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0067] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0068] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=1, restante=2)
+[0068] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0068] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0068] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 2
+[0069] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=1, restante=1)
+[0069] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0069] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0069] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0070] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=1, restante=1)
+[0070] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0070] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0070] EXECUCAO_CPU     T2     executando surto de CPU por 1 unidade(s)
+[0071] FIM_SURTO_CPU    T2     surto concluído (PC agora = 2)
+[0071] ACESSO_MEMORIA   T2     acerto: lógico 0 = página 0 + deslocamento 0 -> moldura 0 -> físico 0
+[0071] EXECUCAO_CPU     T2     executando fatia de 1 de um surto que ainda precisa de 5
+[0072] FIM_QUANTUM      T2     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=3, restante=4)
+[0072] PREEMPCAO        T2     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0072] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T2
+[0072] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0073] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=8)
+[0073] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0073] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0073] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 8
+[0074] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=7)
+[0074] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0074] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0074] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0075] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=1, restante=1)
+[0075] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0075] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0075] EXECUCAO_CPU     T1     executando surto de CPU por 1 unidade(s)
+[0076] FIM_SURTO_CPU    T1     surto concluído (PC agora = 2)
+[0076] FALTA_PAGINA     T1     lógico 4 = página 1 (ausente); atendimento leva 5
+[0076] BLOQUEIO         T1     Executando -> Bloqueado: aguardando a página 1
+[0076] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por BLOQUEIO de T1
+[0076] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0077] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=3, restante=4)
+[0077] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0077] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0077] EXECUCAO_CPU     T2     executando fatia de 1 de um surto que ainda precisa de 4
+[0078] FIM_QUANTUM      T2     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=3, restante=3)
+[0078] PREEMPCAO        T2     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0078] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T2
+[0078] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0079] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=7)
+[0079] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0079] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0079] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 7
+[0080] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=6)
+[0080] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0080] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0080] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0081] CARGA_PAGINA     P1     página 1 carregada na moldura 2
+[0081] DESBLOQUEIO      T1     Bloqueado -> Pronto: página 1 disponível na memória
+[0081] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=3, restante=3)
+[0081] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0081] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0081] EXECUCAO_CPU     T2     executando fatia de 1 de um surto que ainda precisa de 3
+[0082] FIM_QUANTUM      T2     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=3, restante=2)
+[0082] PREEMPCAO        T2     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0082] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T2
+[0082] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0083] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=6)
+[0083] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0083] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0083] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 6
+[0084] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=5)
+[0084] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0084] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0084] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0085] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=2, restante=0)
+[0085] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0085] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0085] ACESSO_MEMORIA   T1     acerto: lógico 4 = página 1 + deslocamento 0 -> moldura 2 -> físico 8
+[0085] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 6
+[0086] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=3, restante=5)
+[0086] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0086] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0086] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0087] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=3, restante=2)
+[0087] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0087] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0087] EXECUCAO_CPU     T2     executando fatia de 1 de um surto que ainda precisa de 2
+[0088] FIM_QUANTUM      T2     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=3, restante=1)
+[0088] PREEMPCAO        T2     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0088] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T2
+[0088] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0089] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=5)
+[0089] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0089] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0089] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 5
+[0090] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=4)
+[0090] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0090] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0090] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0091] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=3, restante=5)
+[0091] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0091] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0091] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 5
+[0092] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=3, restante=4)
+[0092] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0092] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0092] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0093] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=3, restante=1)
+[0093] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0093] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0093] EXECUCAO_CPU     T2     executando surto de CPU por 1 unidade(s)
+[0094] FIM_SURTO_CPU    T2     surto concluído (PC agora = 4)
+[0094] FINALIZACAO      T2     Executando -> Finalizado: todas as operações foram concluídas
+[0094] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por FINALIZACAO de T2
+[0094] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0095] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=4)
+[0095] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0095] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0095] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 4
+[0096] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=3)
+[0096] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0096] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0096] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0097] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=3, restante=4)
+[0097] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0097] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0097] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 4
+[0098] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=3, restante=3)
+[0098] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0098] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0098] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0099] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=3)
+[0099] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0099] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0099] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 3
+[0100] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=2)
+[0100] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0100] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0100] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0101] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=3, restante=3)
+[0101] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0101] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0101] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 3
+[0102] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=3, restante=2)
+[0102] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0102] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0102] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0103] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=2)
+[0103] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0103] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0103] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 2
+[0104] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=0, restante=1)
+[0104] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0104] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0104] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0105] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=3, restante=2)
+[0105] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0105] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0105] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 2
+[0106] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=3, restante=1)
+[0106] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0106] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0106] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0107] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=1)
+[0107] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0107] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0107] EXECUCAO_CPU     T6     executando surto de CPU por 1 unidade(s)
+[0108] FIM_SURTO_CPU    T6     surto concluído (PC agora = 1)
+[0108] FALTA_PAGINA     T6     lógico 16 = página 4 (ausente); atendimento leva 5
+[0108] BLOQUEIO         T6     Executando -> Bloqueado: aguardando a página 4
+[0108] ESTADO_PROCESSO  P5     Executando -> Bloqueado: causado por BLOQUEIO de T6
+[0108] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0109] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=3, restante=1)
+[0109] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0109] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0109] EXECUCAO_CPU     T1     executando surto de CPU por 1 unidade(s)
+[0110] FIM_SURTO_CPU    T1     surto concluído (PC agora = 4)
+[0110] FALTA_PAGINA     T1     lógico 8 = página 2 (ausente); atendimento leva 5
+[0110] BLOQUEIO         T1     Executando -> Bloqueado: aguardando a página 2
+[0110] ESTADO_PROCESSO  P1     Executando -> Bloqueado: causado por BLOQUEIO de T1
+[0113] CARGA_PAGINA     P5     página 4 carregada na moldura 3
+[0113] DESBLOQUEIO      T6     Bloqueado -> Pronto: página 4 disponível na memória
+[0113] ESTADO_PROCESSO  P5     Bloqueado -> Pronto: causado por DESBLOQUEIO de T6
+[0113] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0114] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=1, restante=0)
+[0114] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0114] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0114] ACESSO_MEMORIA   T6     acerto: lógico 16 = página 4 + deslocamento 0 -> moldura 3 -> físico 12
+[0114] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 5
+[0115] SUBSTITUICAO     MEM    FIFO: moldura 0 tinha P1/página 0 (a mais antiga), que foi expulsa
+[0115] CARGA_PAGINA     P1     página 2 carregada na moldura 0
+[0115] DESBLOQUEIO      T1     Bloqueado -> Pronto: página 2 disponível na memória
+[0115] ESTADO_PROCESSO  P1     Bloqueado -> Pronto: causado por DESBLOQUEIO de T1
+[0115] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=2, restante=4)
+[0115] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0115] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0115] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0116] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=4, restante=0)
+[0116] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0116] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0116] ACESSO_MEMORIA   T1     acerto: lógico 8 = página 2 + deslocamento 0 -> moldura 0 -> físico 0
+[0116] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 6
+[0117] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=5, restante=5)
+[0117] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0117] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0117] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0118] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=2, restante=4)
+[0118] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0118] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0118] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 4
+[0119] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=2, restante=3)
+[0119] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0119] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0119] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0120] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=5, restante=5)
+[0120] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0120] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0120] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 5
+[0121] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=5, restante=4)
+[0121] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0121] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0121] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0122] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=2, restante=3)
+[0122] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0122] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0122] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 3
+[0123] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=2, restante=2)
+[0123] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0123] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0123] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0124] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=5, restante=4)
+[0124] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0124] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0124] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 4
+[0125] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=5, restante=3)
+[0125] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0125] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0125] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0126] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=2, restante=2)
+[0126] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0126] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0126] EXECUCAO_CPU     T6     executando fatia de 1 de um surto que ainda precisa de 2
+[0127] FIM_QUANTUM      T6     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=2, restante=1)
+[0127] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0127] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0127] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0128] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=5, restante=3)
+[0128] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0128] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0128] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 3
+[0129] FIM_QUANTUM      T1     quantum de 1 esgotado; contexto salvo na pilha lógica (PC=5, restante=2)
+[0129] PREEMPCAO        T1     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0129] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por PREEMPCAO de T1
+[0129] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0130] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=2, restante=1)
+[0130] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0130] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0130] EXECUCAO_CPU     T6     executando surto de CPU por 1 unidade(s)
+[0131] FIM_SURTO_CPU    T6     surto concluído (PC agora = 3)
+[0131] FINALIZACAO      T6     Executando -> Finalizado: todas as operações foram concluídas
+[0131] FIM_PROCESSO     P5     Executando -> Finalizado: causado por FINALIZACAO de T6
+[0131] LIBERACAO_MEMORIA P5     1 moldura(s) devolvida(s) à memória
+[0131] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0132] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=5, restante=2)
+[0132] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0132] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0132] EXECUCAO_CPU     T1     executando fatia de 1 de um surto que ainda precisa de 2
+[0133] NOVO_QUANTUM     T1     quantum esgotado, mas a fila de prontos está vazia (restante=1)
+[0133] EXECUCAO_CPU     T1     executando surto de CPU por 1 unidade(s)
+[0134] FIM_SURTO_CPU    T1     surto concluído (PC agora = 6)
+[0134] FINALIZACAO      T1     Executando -> Finalizado: todas as operações foram concluídas
+[0134] FIM_PROCESSO     P1     Executando -> Finalizado: causado por FINALIZACAO de T1
+[0134] LIBERACAO_MEMORIA P1     3 moldura(s) devolvida(s) à memória
+
+===== MÉTRICAS =====
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1  134   20      79    15         1      134
+T2     P1        0       2   94   12      65     5         2       94
+T3     P2        1       3   32    3      16     9         2       31
+T4     P3        2       5   65    5      34    18         3       63
+T5     P4        3       7   60    5      33    14         4       57
+T6     P5        5       9  131   20      81     5         4      126
+Médias -> espera: 51.33 | resposta: 2.67 | retorno: 84.17
+Retorno por processo -> P1: 134 | P2: 31 | P3: 63 | P4: 57 | P5: 126
+CPU (tempo total 134) -> carga útil: 65 (48.5 %) | troca de contexto: 66 (49.3 %) | ociosa: 3 (2.2 %)
+Dispositivo disco (Bloco) -> 4 pedido(s), ocupado 24 (17.9 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (9.0 %)
+Memória (4 molduras, página 4) -> 7 acesso(s), 6 falta(s) (85.7 %), 1 substituição(ões)
+Arquivos -> 14 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 8 de 64 (bloco de 4 B)
+Trocas de contexto: 66 (sobrecarga total 66)
+Throughput: 5 processo(s) em 134 = 0.037 por unidade de tempo

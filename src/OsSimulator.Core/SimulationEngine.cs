@@ -280,8 +280,11 @@ public sealed class MotorSimulacao
     private void PedirDispositivo(BlocoControleThread thread, Dispositivo dispositivo, bool bloqueante)
     {
         var modo = bloqueante ? "bloqueante" : "não bloqueante";
+        var situacao = dispositivo.Ocupado
+            ? $"{dispositivo.Nome} ocupado atendendo {dispositivo.EmAtendimento!.Thread.Identificador}"
+            : $"{dispositivo.Nome} livre";
         Registrar("PEDIDO_ES", thread.Identificador,
-            $"pedido {modo} ao {dispositivo.Nome} ({dispositivo.Tipo}); pedidos já na fila: {dispositivo.TamanhoFila}");
+            $"pedido {modo} ao {dispositivo.Nome} ({dispositivo.Tipo}); {situacao}; pedidos esperando na fila: {dispositivo.TamanhoFila}");
 
         if (dispositivo.Enfileirar(new RequisicaoEs(thread, bloqueante, Relogio)))
             IniciarServicoEs(dispositivo);

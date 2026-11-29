@@ -1,0 +1,113 @@
+{
+  "descricao": "Carga mista: threads de cálculo (CPU), interativas (E/S), memória e arquivos disputando o sistema.",
+  "processos": [
+    {
+      "identificador": "P1",
+      "tempoChegada": 0,
+      "prioridade": 3,
+      "threads": [
+        {
+          "identificador": "T1",
+          "operacoes": [
+            { "tipo": "memoria", "endereco": 0 },
+            { "tipo": "cpu", "duracao": 8 },
+            { "tipo": "memoria", "endereco": 4 },
+            { "tipo": "cpu", "duracao": 6 },
+            { "tipo": "memoria", "endereco": 8 },
+            { "tipo": "cpu", "duracao": 6 }
+          ]
+        },
+        {
+          "identificador": "T2",
+          "operacoes": [
+            { "tipo": "memoria", "endereco": 12 },
+            { "tipo": "cpu", "duracao": 7 },
+            { "tipo": "memoria", "endereco": 0 },
+            { "tipo": "cpu", "duracao": 5 }
+          ]
+        }
+      ]
+    },
+    {
+      "identificador": "P2",
+      "tempoChegada": 1,
+      "prioridade": 1,
+      "threads": [
+        {
+          "identificador": "T3",
+          "operacoes": [
+            { "tipo": "arquivo", "acao": "criar_diretorio", "caminho": "/home" },
+            { "tipo": "arquivo", "acao": "criar", "caminho": "/home/texto.txt" },
+            { "tipo": "arquivo", "acao": "abrir", "caminho": "/home/texto.txt", "modo": "rw" },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "arquivo", "acao": "escrever", "caminho": "/home/texto.txt", "bytes": 12 },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "es", "dispositivo": "terminal" },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "arquivo", "acao": "fechar", "caminho": "/home/texto.txt" },
+            { "tipo": "arquivo", "acao": "listar", "caminho": "/home" }
+          ]
+        }
+      ]
+    },
+    {
+      "identificador": "P3",
+      "tempoChegada": 2,
+      "prioridade": 2,
+      "threads": [
+        {
+          "identificador": "T4",
+          "operacoes": [
+            { "tipo": "cpu", "duracao": 2 },
+            { "tipo": "arquivo", "acao": "criar", "caminho": "/dados.bin" },
+            { "tipo": "arquivo", "acao": "abrir", "caminho": "/dados.bin", "modo": "rw" },
+            { "tipo": "arquivo", "acao": "escrever", "caminho": "/dados.bin", "bytes": 20 },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "arquivo", "acao": "fechar", "caminho": "/dados.bin" },
+            { "tipo": "arquivo", "acao": "abrir", "caminho": "/dados.bin", "modo": "r" },
+            { "tipo": "arquivo", "acao": "ler", "caminho": "/dados.bin", "bytes": 8 },
+            { "tipo": "cpu", "duracao": 2 },
+            { "tipo": "arquivo", "acao": "ler", "caminho": "/dados.bin", "bytes": 8 },
+            { "tipo": "arquivo", "acao": "fechar", "caminho": "/dados.bin" }
+          ]
+        }
+      ]
+    },
+    {
+      "identificador": "P4",
+      "tempoChegada": 3,
+      "prioridade": 1,
+      "threads": [
+        {
+          "identificador": "T5",
+          "operacoes": [
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "es", "dispositivo": "terminal" },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "es", "dispositivo": "terminal" },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "memoria", "endereco": 0 },
+            { "tipo": "cpu", "duracao": 1 },
+            { "tipo": "es", "dispositivo": "terminal" },
+            { "tipo": "cpu", "duracao": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "identificador": "P5",
+      "tempoChegada": 5,
+      "prioridade": 4,
+      "threads": [
+        {
+          "identificador": "T6",
+          "operacoes": [
+            { "tipo": "cpu", "duracao": 15 },
+            { "tipo": "memoria", "endereco": 16 },
+            { "tipo": "cpu", "duracao": 5 }
+          ]
+        }
+      ]
+    }
+  ]
+}

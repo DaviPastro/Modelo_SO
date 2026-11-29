@@ -1,0 +1,287 @@
+﻿[0000] CONFIGURACAO     SIM    carga=workloads/carga-mista.json algoritmo=rr quantum=8 troca=1 pagina=4 molduras=4 falta-pagina=5 disco=6 terminal=3 semente=42
+[0000] CHEGADA          P1     processo chegou (prioridade 3, 2 thread(s))
+[0000] ADMISSAO         T1     Novo -> Pronto: thread entrou na fila de prontos
+[0000] ESTADO_PROCESSO  P1     Novo -> Pronto: causado por ADMISSAO de T1
+[0000] ADMISSAO         T2     Novo -> Pronto: thread entrou na fila de prontos
+[0000] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0001] CHEGADA          P2     processo chegou (prioridade 1, 1 thread(s))
+[0001] ADMISSAO         T3     Novo -> Pronto: thread entrou na fila de prontos
+[0001] ESTADO_PROCESSO  P2     Novo -> Pronto: causado por ADMISSAO de T3
+[0001] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0001] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0001] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0001] FALTA_PAGINA     T1     lógico 0 = página 0 (ausente); atendimento leva 5
+[0001] BLOQUEIO         T1     Executando -> Bloqueado: aguardando a página 0
+[0001] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por BLOQUEIO de T1
+[0001] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0002] CHEGADA          P3     processo chegou (prioridade 2, 1 thread(s))
+[0002] ADMISSAO         T4     Novo -> Pronto: thread entrou na fila de prontos
+[0002] ESTADO_PROCESSO  P3     Novo -> Pronto: causado por ADMISSAO de T4
+[0002] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0002] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0002] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0002] FALTA_PAGINA     T2     lógico 12 = página 3 (ausente); atendimento leva 5
+[0002] BLOQUEIO         T2     Executando -> Bloqueado: aguardando a página 3
+[0002] ESTADO_PROCESSO  P1     Executando -> Bloqueado: causado por BLOQUEIO de T2
+[0002] INICIO_TROCA     T3     CPU carregando o contexto da thread (custo 1)
+[0003] CHEGADA          P4     processo chegou (prioridade 1, 1 thread(s))
+[0003] ADMISSAO         T5     Novo -> Pronto: thread entrou na fila de prontos
+[0003] ESTADO_PROCESSO  P4     Novo -> Pronto: causado por ADMISSAO de T5
+[0003] FIM_TROCA        T3     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0003] DESPACHO         T3     Pronto -> Executando: thread assumiu a CPU
+[0003] ESTADO_PROCESSO  P2     Pronto -> Executando: causado por DESPACHO de T3
+[0003] ARQUIVO          T3     CriarDiretorio: diretório '/home' criado (nó-i 1, permissões rw)
+[0003] ARQUIVO          T3     Criar: arquivo '/home/texto.txt' criado (nó-i 2, permissões rw)
+[0003] ARQUIVO          T3     Abrir: '/home/texto.txt' aberto em modo rw: descritor 0 de P2 (entradas na tabela global: 1)
+[0003] EXECUCAO_CPU     T3     executando surto de CPU por 1 unidade(s)
+[0004] FIM_SURTO_CPU    T3     surto concluído (PC agora = 4)
+[0004] ARQUIVO          T3     Escrever: descritor 0: escreveu 12 byte(s) em '/home/texto.txt' (posição 0 -> 12, tamanho 12); blocos [0, 1, 2] (cadeia: 0 -> 1 -> 2; 0 ponteiro(s) seguido(s) até o primeiro bloco usado)
+[0004] PEDIDO_ES        T3     pedido bloqueante ao disco (Bloco); disco livre; pedidos esperando na fila: 0
+[0004] INICIO_ES        disco  atendendo T3 por 6 unidade(s)
+[0004] BLOQUEIO         T3     Executando -> Bloqueado: aguardando o disco
+[0004] ESTADO_PROCESSO  P2     Executando -> Bloqueado: causado por BLOQUEIO de T3
+[0004] INICIO_TROCA     T4     CPU carregando o contexto da thread (custo 1)
+[0005] CHEGADA          P5     processo chegou (prioridade 4, 1 thread(s))
+[0005] ADMISSAO         T6     Novo -> Pronto: thread entrou na fila de prontos
+[0005] ESTADO_PROCESSO  P5     Novo -> Pronto: causado por ADMISSAO de T6
+[0005] FIM_TROCA        T4     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0005] DESPACHO         T4     Pronto -> Executando: thread assumiu a CPU
+[0005] ESTADO_PROCESSO  P3     Pronto -> Executando: causado por DESPACHO de T4
+[0005] EXECUCAO_CPU     T4     executando surto de CPU por 2 unidade(s)
+[0006] CARGA_PAGINA     P1     página 0 carregada na moldura 0
+[0006] DESBLOQUEIO      T1     Bloqueado -> Pronto: página 0 disponível na memória
+[0006] ESTADO_PROCESSO  P1     Bloqueado -> Pronto: causado por DESBLOQUEIO de T1
+[0007] CARGA_PAGINA     P1     página 3 carregada na moldura 1
+[0007] DESBLOQUEIO      T2     Bloqueado -> Pronto: página 3 disponível na memória
+[0007] FIM_SURTO_CPU    T4     surto concluído (PC agora = 1)
+[0007] ARQUIVO          T4     Criar: arquivo '/dados.bin' criado (nó-i 3, permissões rw)
+[0007] ARQUIVO          T4     Abrir: '/dados.bin' aberto em modo rw: descritor 0 de P3 (entradas na tabela global: 2)
+[0007] ARQUIVO          T4     Escrever: descritor 0: escreveu 20 byte(s) em '/dados.bin' (posição 0 -> 20, tamanho 20); blocos [3, 4, 5, 6, 7] (cadeia: 3 -> 4 -> 5 -> 6 -> 7; 0 ponteiro(s) seguido(s) até o primeiro bloco usado)
+[0007] PEDIDO_ES        T4     pedido bloqueante ao disco (Bloco); disco ocupado atendendo T3; pedidos esperando na fila: 0
+[0007] BLOQUEIO         T4     Executando -> Bloqueado: aguardando o disco
+[0007] ESTADO_PROCESSO  P3     Executando -> Bloqueado: causado por BLOQUEIO de T4
+[0007] INICIO_TROCA     T5     CPU carregando o contexto da thread (custo 1)
+[0008] FIM_TROCA        T5     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0008] DESPACHO         T5     Pronto -> Executando: thread assumiu a CPU
+[0008] ESTADO_PROCESSO  P4     Pronto -> Executando: causado por DESPACHO de T5
+[0008] EXECUCAO_CPU     T5     executando surto de CPU por 1 unidade(s)
+[0009] FIM_SURTO_CPU    T5     surto concluído (PC agora = 1)
+[0009] PEDIDO_ES        T5     pedido bloqueante ao terminal (Caractere); terminal livre; pedidos esperando na fila: 0
+[0009] INICIO_ES        terminal atendendo T5 por 3 unidade(s)
+[0009] BLOQUEIO         T5     Executando -> Bloqueado: aguardando o terminal
+[0009] ESTADO_PROCESSO  P4     Executando -> Bloqueado: causado por BLOQUEIO de T5
+[0009] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0010] INTERRUPCAO      disco  operação de T3 concluída
+[0010] DESBLOQUEIO      T3     Bloqueado -> Pronto: disco concluiu a operação
+[0010] ESTADO_PROCESSO  P2     Bloqueado -> Pronto: causado por DESBLOQUEIO de T3
+[0010] INICIO_ES        disco  atendendo T4 por 6 unidade(s)
+[0010] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0010] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0010] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0010] EXECUCAO_CPU     T6     executando fatia de 8 de um surto que ainda precisa de 15
+[0012] INTERRUPCAO      terminal operação de T5 concluída
+[0012] DESBLOQUEIO      T5     Bloqueado -> Pronto: terminal concluiu a operação
+[0012] ESTADO_PROCESSO  P4     Bloqueado -> Pronto: causado por DESBLOQUEIO de T5
+[0016] INTERRUPCAO      disco  operação de T4 concluída
+[0016] DESBLOQUEIO      T4     Bloqueado -> Pronto: disco concluiu a operação
+[0016] ESTADO_PROCESSO  P3     Bloqueado -> Pronto: causado por DESBLOQUEIO de T4
+[0018] FIM_QUANTUM      T6     quantum de 8 esgotado; contexto salvo na pilha lógica (PC=0, restante=7)
+[0018] PREEMPCAO        T6     Executando -> Pronto: quantum esgotado, thread volta ao fim da fila
+[0018] ESTADO_PROCESSO  P5     Executando -> Pronto: causado por PREEMPCAO de T6
+[0018] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0019] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0019] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0019] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0019] ACESSO_MEMORIA   T1     acerto: lógico 0 = página 0 + deslocamento 0 -> moldura 0 -> físico 0
+[0019] EXECUCAO_CPU     T1     executando surto de CPU por 8 unidade(s)
+[0027] FIM_SURTO_CPU    T1     surto concluído (PC agora = 2)
+[0027] FALTA_PAGINA     T1     lógico 4 = página 1 (ausente); atendimento leva 5
+[0027] BLOQUEIO         T1     Executando -> Bloqueado: aguardando a página 1
+[0027] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por BLOQUEIO de T1
+[0027] INICIO_TROCA     T2     CPU carregando o contexto da thread (custo 1)
+[0028] FIM_TROCA        T2     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0028] DESPACHO         T2     Pronto -> Executando: thread assumiu a CPU
+[0028] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T2
+[0028] ACESSO_MEMORIA   T2     acerto: lógico 12 = página 3 + deslocamento 0 -> moldura 1 -> físico 4
+[0028] EXECUCAO_CPU     T2     executando surto de CPU por 7 unidade(s)
+[0032] CARGA_PAGINA     P1     página 1 carregada na moldura 2
+[0032] DESBLOQUEIO      T1     Bloqueado -> Pronto: página 1 disponível na memória
+[0035] FIM_SURTO_CPU    T2     surto concluído (PC agora = 2)
+[0035] ACESSO_MEMORIA   T2     acerto: lógico 0 = página 0 + deslocamento 0 -> moldura 0 -> físico 0
+[0035] EXECUCAO_CPU     T2     executando surto de CPU por 5 unidade(s)
+[0040] FIM_SURTO_CPU    T2     surto concluído (PC agora = 4)
+[0040] FINALIZACAO      T2     Executando -> Finalizado: todas as operações foram concluídas
+[0040] ESTADO_PROCESSO  P1     Executando -> Pronto: causado por FINALIZACAO de T2
+[0040] INICIO_TROCA     T3     CPU carregando o contexto da thread (custo 1)
+[0041] FIM_TROCA        T3     contexto restaurado da pilha lógica (PC=5, restante=0)
+[0041] DESPACHO         T3     Pronto -> Executando: thread assumiu a CPU
+[0041] ESTADO_PROCESSO  P2     Pronto -> Executando: causado por DESPACHO de T3
+[0041] EXECUCAO_CPU     T3     executando surto de CPU por 1 unidade(s)
+[0042] FIM_SURTO_CPU    T3     surto concluído (PC agora = 6)
+[0042] PEDIDO_ES        T3     pedido bloqueante ao terminal (Caractere); terminal livre; pedidos esperando na fila: 0
+[0042] INICIO_ES        terminal atendendo T3 por 3 unidade(s)
+[0042] BLOQUEIO         T3     Executando -> Bloqueado: aguardando o terminal
+[0042] ESTADO_PROCESSO  P2     Executando -> Bloqueado: causado por BLOQUEIO de T3
+[0042] INICIO_TROCA     T5     CPU carregando o contexto da thread (custo 1)
+[0043] FIM_TROCA        T5     contexto restaurado da pilha lógica (PC=2, restante=0)
+[0043] DESPACHO         T5     Pronto -> Executando: thread assumiu a CPU
+[0043] ESTADO_PROCESSO  P4     Pronto -> Executando: causado por DESPACHO de T5
+[0043] EXECUCAO_CPU     T5     executando surto de CPU por 1 unidade(s)
+[0044] FIM_SURTO_CPU    T5     surto concluído (PC agora = 3)
+[0044] PEDIDO_ES        T5     pedido bloqueante ao terminal (Caractere); terminal ocupado atendendo T3; pedidos esperando na fila: 0
+[0044] BLOQUEIO         T5     Executando -> Bloqueado: aguardando o terminal
+[0044] ESTADO_PROCESSO  P4     Executando -> Bloqueado: causado por BLOQUEIO de T5
+[0044] INICIO_TROCA     T4     CPU carregando o contexto da thread (custo 1)
+[0045] INTERRUPCAO      terminal operação de T3 concluída
+[0045] DESBLOQUEIO      T3     Bloqueado -> Pronto: terminal concluiu a operação
+[0045] ESTADO_PROCESSO  P2     Bloqueado -> Pronto: causado por DESBLOQUEIO de T3
+[0045] INICIO_ES        terminal atendendo T5 por 3 unidade(s)
+[0045] FIM_TROCA        T4     contexto restaurado da pilha lógica (PC=4, restante=0)
+[0045] DESPACHO         T4     Pronto -> Executando: thread assumiu a CPU
+[0045] ESTADO_PROCESSO  P3     Pronto -> Executando: causado por DESPACHO de T4
+[0045] EXECUCAO_CPU     T4     executando surto de CPU por 1 unidade(s)
+[0046] FIM_SURTO_CPU    T4     surto concluído (PC agora = 5)
+[0046] ARQUIVO          T4     Fechar: descritor 0 ('/dados.bin') fechado (entradas na tabela global: 1)
+[0046] ARQUIVO          T4     Abrir: '/dados.bin' aberto em modo r: descritor 0 de P3 (entradas na tabela global: 2)
+[0046] ARQUIVO          T4     Ler: descritor 0: leu 8 byte(s) de '/dados.bin' (posição 0 -> 8); blocos [3, 4] (cadeia: 3 -> 4 -> 5 -> 6 -> 7; 0 ponteiro(s) seguido(s) até o primeiro bloco usado)
+[0046] PEDIDO_ES        T4     pedido bloqueante ao disco (Bloco); disco livre; pedidos esperando na fila: 0
+[0046] INICIO_ES        disco  atendendo T4 por 6 unidade(s)
+[0046] BLOQUEIO         T4     Executando -> Bloqueado: aguardando o disco
+[0046] ESTADO_PROCESSO  P3     Executando -> Bloqueado: causado por BLOQUEIO de T4
+[0046] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0047] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=0, restante=7)
+[0047] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0047] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0047] EXECUCAO_CPU     T6     executando surto de CPU por 7 unidade(s)
+[0048] INTERRUPCAO      terminal operação de T5 concluída
+[0048] DESBLOQUEIO      T5     Bloqueado -> Pronto: terminal concluiu a operação
+[0048] ESTADO_PROCESSO  P4     Bloqueado -> Pronto: causado por DESBLOQUEIO de T5
+[0052] INTERRUPCAO      disco  operação de T4 concluída
+[0052] DESBLOQUEIO      T4     Bloqueado -> Pronto: disco concluiu a operação
+[0052] ESTADO_PROCESSO  P3     Bloqueado -> Pronto: causado por DESBLOQUEIO de T4
+[0054] FIM_SURTO_CPU    T6     surto concluído (PC agora = 1)
+[0054] FALTA_PAGINA     T6     lógico 16 = página 4 (ausente); atendimento leva 5
+[0054] BLOQUEIO         T6     Executando -> Bloqueado: aguardando a página 4
+[0054] ESTADO_PROCESSO  P5     Executando -> Bloqueado: causado por BLOQUEIO de T6
+[0054] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0055] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=2, restante=0)
+[0055] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0055] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0055] ACESSO_MEMORIA   T1     acerto: lógico 4 = página 1 + deslocamento 0 -> moldura 2 -> físico 8
+[0055] EXECUCAO_CPU     T1     executando surto de CPU por 6 unidade(s)
+[0059] CARGA_PAGINA     P5     página 4 carregada na moldura 3
+[0059] DESBLOQUEIO      T6     Bloqueado -> Pronto: página 4 disponível na memória
+[0059] ESTADO_PROCESSO  P5     Bloqueado -> Pronto: causado por DESBLOQUEIO de T6
+[0061] FIM_SURTO_CPU    T1     surto concluído (PC agora = 4)
+[0061] FALTA_PAGINA     T1     lógico 8 = página 2 (ausente); atendimento leva 5
+[0061] BLOQUEIO         T1     Executando -> Bloqueado: aguardando a página 2
+[0061] ESTADO_PROCESSO  P1     Executando -> Bloqueado: causado por BLOQUEIO de T1
+[0061] INICIO_TROCA     T3     CPU carregando o contexto da thread (custo 1)
+[0062] FIM_TROCA        T3     contexto restaurado da pilha lógica (PC=7, restante=0)
+[0062] DESPACHO         T3     Pronto -> Executando: thread assumiu a CPU
+[0062] ESTADO_PROCESSO  P2     Pronto -> Executando: causado por DESPACHO de T3
+[0062] EXECUCAO_CPU     T3     executando surto de CPU por 1 unidade(s)
+[0063] FIM_SURTO_CPU    T3     surto concluído (PC agora = 8)
+[0063] ARQUIVO          T3     Fechar: descritor 0 ('/home/texto.txt') fechado (entradas na tabela global: 1)
+[0063] ARQUIVO          T3     Listar: conteúdo de '/home': texto.txt (12 B, 3 bloco(s), rw)
+[0063] FINALIZACAO      T3     Executando -> Finalizado: todas as operações foram concluídas
+[0063] FIM_PROCESSO     P2     Executando -> Finalizado: causado por FINALIZACAO de T3
+[0063] INICIO_TROCA     T5     CPU carregando o contexto da thread (custo 1)
+[0064] FIM_TROCA        T5     contexto restaurado da pilha lógica (PC=4, restante=0)
+[0064] DESPACHO         T5     Pronto -> Executando: thread assumiu a CPU
+[0064] ESTADO_PROCESSO  P4     Pronto -> Executando: causado por DESPACHO de T5
+[0064] EXECUCAO_CPU     T5     executando surto de CPU por 1 unidade(s)
+[0065] FIM_SURTO_CPU    T5     surto concluído (PC agora = 5)
+[0065] FALTA_PAGINA     T5     lógico 0 = página 0 (ausente); atendimento leva 5
+[0065] BLOQUEIO         T5     Executando -> Bloqueado: aguardando a página 0
+[0065] ESTADO_PROCESSO  P4     Executando -> Bloqueado: causado por BLOQUEIO de T5
+[0065] INICIO_TROCA     T4     CPU carregando o contexto da thread (custo 1)
+[0066] SUBSTITUICAO     MEM    FIFO: moldura 0 tinha P1/página 0 (a mais antiga), que foi expulsa
+[0066] CARGA_PAGINA     P1     página 2 carregada na moldura 0
+[0066] DESBLOQUEIO      T1     Bloqueado -> Pronto: página 2 disponível na memória
+[0066] ESTADO_PROCESSO  P1     Bloqueado -> Pronto: causado por DESBLOQUEIO de T1
+[0066] FIM_TROCA        T4     contexto restaurado da pilha lógica (PC=8, restante=0)
+[0066] DESPACHO         T4     Pronto -> Executando: thread assumiu a CPU
+[0066] ESTADO_PROCESSO  P3     Pronto -> Executando: causado por DESPACHO de T4
+[0066] EXECUCAO_CPU     T4     executando surto de CPU por 2 unidade(s)
+[0068] FIM_SURTO_CPU    T4     surto concluído (PC agora = 9)
+[0068] ARQUIVO          T4     Ler: descritor 0: leu 8 byte(s) de '/dados.bin' (posição 8 -> 16); blocos [5, 6] (cadeia: 3 -> 4 -> 5 -> 6 -> 7; 2 ponteiro(s) seguido(s) até o primeiro bloco usado)
+[0068] PEDIDO_ES        T4     pedido bloqueante ao disco (Bloco); disco livre; pedidos esperando na fila: 0
+[0068] INICIO_ES        disco  atendendo T4 por 6 unidade(s)
+[0068] BLOQUEIO         T4     Executando -> Bloqueado: aguardando o disco
+[0068] ESTADO_PROCESSO  P3     Executando -> Bloqueado: causado por BLOQUEIO de T4
+[0068] INICIO_TROCA     T6     CPU carregando o contexto da thread (custo 1)
+[0069] FIM_TROCA        T6     contexto restaurado da pilha lógica (PC=1, restante=0)
+[0069] DESPACHO         T6     Pronto -> Executando: thread assumiu a CPU
+[0069] ESTADO_PROCESSO  P5     Pronto -> Executando: causado por DESPACHO de T6
+[0069] ACESSO_MEMORIA   T6     acerto: lógico 16 = página 4 + deslocamento 0 -> moldura 3 -> físico 12
+[0069] EXECUCAO_CPU     T6     executando surto de CPU por 5 unidade(s)
+[0070] SUBSTITUICAO     MEM    FIFO: moldura 1 tinha P1/página 3 (a mais antiga), que foi expulsa
+[0070] CARGA_PAGINA     P4     página 0 carregada na moldura 1
+[0070] DESBLOQUEIO      T5     Bloqueado -> Pronto: página 0 disponível na memória
+[0070] ESTADO_PROCESSO  P4     Bloqueado -> Pronto: causado por DESBLOQUEIO de T5
+[0074] INTERRUPCAO      disco  operação de T4 concluída
+[0074] DESBLOQUEIO      T4     Bloqueado -> Pronto: disco concluiu a operação
+[0074] ESTADO_PROCESSO  P3     Bloqueado -> Pronto: causado por DESBLOQUEIO de T4
+[0074] FIM_SURTO_CPU    T6     surto concluído (PC agora = 3)
+[0074] FINALIZACAO      T6     Executando -> Finalizado: todas as operações foram concluídas
+[0074] FIM_PROCESSO     P5     Executando -> Finalizado: causado por FINALIZACAO de T6
+[0074] LIBERACAO_MEMORIA P5     1 moldura(s) devolvida(s) à memória
+[0074] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0075] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=4, restante=0)
+[0075] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0075] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0075] ACESSO_MEMORIA   T1     acerto: lógico 8 = página 2 + deslocamento 0 -> moldura 0 -> físico 0
+[0075] EXECUCAO_CPU     T1     executando surto de CPU por 6 unidade(s)
+[0081] FIM_SURTO_CPU    T1     surto concluído (PC agora = 6)
+[0081] FINALIZACAO      T1     Executando -> Finalizado: todas as operações foram concluídas
+[0081] FIM_PROCESSO     P1     Executando -> Finalizado: causado por FINALIZACAO de T1
+[0081] LIBERACAO_MEMORIA P1     2 moldura(s) devolvida(s) à memória
+[0081] INICIO_TROCA     T5     CPU carregando o contexto da thread (custo 1)
+[0082] FIM_TROCA        T5     contexto restaurado da pilha lógica (PC=5, restante=0)
+[0082] DESPACHO         T5     Pronto -> Executando: thread assumiu a CPU
+[0082] ESTADO_PROCESSO  P4     Pronto -> Executando: causado por DESPACHO de T5
+[0082] ACESSO_MEMORIA   T5     acerto: lógico 0 = página 0 + deslocamento 0 -> moldura 1 -> físico 4
+[0082] EXECUCAO_CPU     T5     executando surto de CPU por 1 unidade(s)
+[0083] FIM_SURTO_CPU    T5     surto concluído (PC agora = 7)
+[0083] PEDIDO_ES        T5     pedido bloqueante ao terminal (Caractere); terminal livre; pedidos esperando na fila: 0
+[0083] INICIO_ES        terminal atendendo T5 por 3 unidade(s)
+[0083] BLOQUEIO         T5     Executando -> Bloqueado: aguardando o terminal
+[0083] ESTADO_PROCESSO  P4     Executando -> Bloqueado: causado por BLOQUEIO de T5
+[0083] INICIO_TROCA     T4     CPU carregando o contexto da thread (custo 1)
+[0084] FIM_TROCA        T4     contexto restaurado da pilha lógica (PC=10, restante=0)
+[0084] DESPACHO         T4     Pronto -> Executando: thread assumiu a CPU
+[0084] ESTADO_PROCESSO  P3     Pronto -> Executando: causado por DESPACHO de T4
+[0084] ARQUIVO          T4     Fechar: descritor 0 ('/dados.bin') fechado (entradas na tabela global: 0)
+[0084] FINALIZACAO      T4     Executando -> Finalizado: todas as operações foram concluídas
+[0084] FIM_PROCESSO     P3     Executando -> Finalizado: causado por FINALIZACAO de T4
+[0086] INTERRUPCAO      terminal operação de T5 concluída
+[0086] DESBLOQUEIO      T5     Bloqueado -> Pronto: terminal concluiu a operação
+[0086] ESTADO_PROCESSO  P4     Bloqueado -> Pronto: causado por DESBLOQUEIO de T5
+[0086] INICIO_TROCA     T5     CPU carregando o contexto da thread (custo 1)
+[0087] FIM_TROCA        T5     contexto restaurado da pilha lógica (PC=8, restante=0)
+[0087] DESPACHO         T5     Pronto -> Executando: thread assumiu a CPU
+[0087] ESTADO_PROCESSO  P4     Pronto -> Executando: causado por DESPACHO de T5
+[0087] EXECUCAO_CPU     T5     executando surto de CPU por 1 unidade(s)
+[0088] FIM_SURTO_CPU    T5     surto concluído (PC agora = 9)
+[0088] FINALIZACAO      T5     Executando -> Finalizado: todas as operações foram concluídas
+[0088] FIM_PROCESSO     P4     Executando -> Finalizado: causado por FINALIZACAO de T5
+[0088] LIBERACAO_MEMORIA P4     1 moldura(s) devolvida(s) à memória
+
+===== MÉTRICAS =====
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   81   20      42    15         1       81
+T2     P1        0       2   40   12      21     5         2       40
+T3     P2        1       3   63    3      47     9         2       62
+T4     P3        2       5   84    5      52    21         3       82
+T5     P4        3       8   88    5      60    15         5       85
+T6     P5        5      10   74   20      41     5         5       69
+Médias -> espera: 43.83 | resposta: 3.00 | retorno: 69.83
+Retorno por processo -> P1: 81 | P2: 62 | P3: 82 | P4: 85 | P5: 69
+CPU (tempo total 88) -> carga útil: 65 (73.9 %) | troca de contexto: 21 (23.9 %) | ociosa: 2 (2.3 %)
+Dispositivo disco (Bloco) -> 4 pedido(s), ocupado 24 (27.3 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (13.6 %)
+Memória (4 molduras, página 4) -> 7 acesso(s), 6 falta(s) (85.7 %), 2 substituição(ões)
+Arquivos -> 14 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 8 de 64 (bloco de 4 B)
+Trocas de contexto: 21 (sobrecarga total 21)
+Throughput: 5 processo(s) em 88 = 0.057 por unidade de tempo

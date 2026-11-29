@@ -1,0 +1,321 @@
+﻿== exp1-cpu-fcfs
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   17   16       0     0         1       17
+T2     P2        1      18   26    8      16     0        17       25
+T3     P2        1      27   34    7      25     0        26       33
+T4     P3        2      35   47   12      32     0        33       45
+T5     P4        4      48   63    9      43     5        44       59
+Médias -> espera: 23.20 | resposta: 24.20 | retorno: 35.80
+Retorno por processo -> P1: 17 | P2: 33 | P3: 45 | P4: 59
+CPU (tempo total 63) -> carga útil: 52 (82.5 %) | troca de contexto: 6 (9.5 %) | ociosa: 5 (7.9 %)
+Dispositivo disco (Bloco) -> 0 pedido(s), ocupado 0 (0.0 %)
+Dispositivo terminal (Caractere) -> 1 pedido(s), ocupado 3 (4.8 %)
+Memória (4 molduras, página 4) -> 1 acesso(s), 1 falta(s) (100.0 %), 0 substituição(ões)
+Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de 64 (bloco de 4 B)
+Trocas de contexto: 6 (sobrecarga total 6)
+Throughput: 4 processo(s) em 63 = 0.063 por unidade de tempo
+
+== exp1-cpu-prioridade
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   17   16       0     0         1       17
+T2     P2        1      18   26    8      16     0        17       25
+T3     P2        1      27   34    7      25     0        26       33
+T4     P3        2      35   47   12      32     0        33       45
+T5     P4        4      48   63    9      43     5        44       59
+Médias -> espera: 23.20 | resposta: 24.20 | retorno: 35.80
+Retorno por processo -> P1: 17 | P2: 33 | P3: 45 | P4: 59
+CPU (tempo total 63) -> carga útil: 52 (82.5 %) | troca de contexto: 6 (9.5 %) | ociosa: 5 (7.9 %)
+Dispositivo disco (Bloco) -> 0 pedido(s), ocupado 0 (0.0 %)
+Dispositivo terminal (Caractere) -> 1 pedido(s), ocupado 3 (4.8 %)
+Memória (4 molduras, página 4) -> 1 acesso(s), 1 falta(s) (100.0 %), 0 substituição(ões)
+Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de 64 (bloco de 4 B)
+Trocas de contexto: 6 (sobrecarga total 6)
+Throughput: 4 processo(s) em 63 = 0.063 por unidade de tempo
+
+== exp1-cpu-rr
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   66   16      46     0         1       66
+T2     P2        1       6   35    8      24     0         5       34
+T3     P2        1      11   39    7      29     0        10       38
+T4     P3        2      16   58   12      41     0        14       56
+T5     P4        4      21   63    9      42     5        17       59
+Médias -> espera: 36.40 | resposta: 9.40 | retorno: 50.60
+Retorno por processo -> P1: 66 | P2: 38 | P3: 56 | P4: 59
+CPU (tempo total 66) -> carga útil: 52 (78.8 %) | troca de contexto: 14 (21.2 %) | ociosa: 0 (0.0 %)
+Dispositivo disco (Bloco) -> 0 pedido(s), ocupado 0 (0.0 %)
+Dispositivo terminal (Caractere) -> 1 pedido(s), ocupado 3 (4.5 %)
+Memória (4 molduras, página 4) -> 1 acesso(s), 1 falta(s) (100.0 %), 0 substituição(ões)
+Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de 64 (bloco de 4 B)
+Trocas de contexto: 14 (sobrecarga total 14)
+Throughput: 4 processo(s) em 66 = 0.061 por unidade de tempo
+
+== exp1-es-fcfs
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   33    4       1    24         1       33
+T2     P2        0       3   24    5       6     9         3       24
+T3     P3        1       6   35    4       5    22         5       34
+T4     P4        3       8   39    2       4    27         5       36
+Médias -> espera: 4.00 | resposta: 3.50 | retorno: 31.75
+Retorno por processo -> P1: 33 | P2: 24 | P3: 34 | P4: 36
+CPU (tempo total 39) -> carga útil: 15 (38.5 %) | troca de contexto: 14 (35.9 %) | ociosa: 10 (25.6 %)
+Dispositivo disco (Bloco) -> 6 pedido(s), ocupado 36 (92.3 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (30.8 %)
+Memória (4 molduras, página 4) -> 0 acesso(s), 0 falta(s) (0.0 %), 0 substituição(ões)
+Arquivos -> 6 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 4 de 64 (bloco de 4 B)
+Trocas de contexto: 14 (sobrecarga total 14)
+Throughput: 4 processo(s) em 39 = 0.103 por unidade de tempo
+
+== exp1-es-prioridade
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   33    4       3    22         1       33
+T2     P2        0       3   25    5       7     9         3       25
+T3     P3        1       8   40    4       6    26         7       39
+T4     P4        3       6   34    2       3    23         3       31
+Médias -> espera: 4.75 | resposta: 3.50 | retorno: 32.00
+Retorno por processo -> P1: 33 | P2: 25 | P3: 39 | P4: 31
+CPU (tempo total 40) -> carga útil: 15 (37.5 %) | troca de contexto: 14 (35.0 %) | ociosa: 11 (27.5 %)
+Dispositivo disco (Bloco) -> 6 pedido(s), ocupado 36 (90.0 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (30.0 %)
+Memória (4 molduras, página 4) -> 0 acesso(s), 0 falta(s) (0.0 %), 0 substituição(ões)
+Arquivos -> 6 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 4 de 64 (bloco de 4 B)
+Trocas de contexto: 14 (sobrecarga total 14)
+Throughput: 4 processo(s) em 40 = 0.100 por unidade de tempo
+
+== exp1-es-rr
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   33    4       1    24         1       33
+T2     P2        0       3   24    5       6     9         3       24
+T3     P3        1       6   35    4       5    22         5       34
+T4     P4        3       8   39    2       4    27         5       36
+Médias -> espera: 4.00 | resposta: 3.50 | retorno: 31.75
+Retorno por processo -> P1: 33 | P2: 24 | P3: 34 | P4: 36
+CPU (tempo total 39) -> carga útil: 15 (38.5 %) | troca de contexto: 14 (35.9 %) | ociosa: 10 (25.6 %)
+Dispositivo disco (Bloco) -> 6 pedido(s), ocupado 36 (92.3 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (30.8 %)
+Memória (4 molduras, página 4) -> 0 acesso(s), 0 falta(s) (0.0 %), 0 substituição(ões)
+Arquivos -> 6 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 4 de 64 (bloco de 4 B)
+Trocas de contexto: 14 (sobrecarga total 14)
+Throughput: 4 processo(s) em 39 = 0.103 por unidade de tempo
+
+== exp1-mista-fcfs
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   80   20      41    15         1       80
+T2     P1        0       2   47   12      28     5         2       47
+T3     P2        1       3   68    3      52     9         2       67
+T4     P3        2       5   83    5      51    21         3       81
+T5     P4        3       8   87    5      59    15         5       84
+T6     P5        5      10   59   20      27     5         5       54
+Médias -> espera: 43.00 | resposta: 3.00 | retorno: 68.83
+Retorno por processo -> P1: 80 | P2: 67 | P3: 81 | P4: 84 | P5: 54
+CPU (tempo total 87) -> carga útil: 65 (74.7 %) | troca de contexto: 20 (23.0 %) | ociosa: 2 (2.3 %)
+Dispositivo disco (Bloco) -> 4 pedido(s), ocupado 24 (27.6 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (13.8 %)
+Memória (4 molduras, página 4) -> 7 acesso(s), 6 falta(s) (85.7 %), 1 substituição(ões)
+Arquivos -> 14 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 8 de 64 (bloco de 4 B)
+Trocas de contexto: 20 (sobrecarga total 20)
+Throughput: 5 processo(s) em 87 = 0.057 por unidade de tempo
+
+== exp1-mista-prioridade
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   79   20      40    15         1       79
+T2     P1        0      13   48   12      29     5        13       48
+T3     P2        1       2   19    3       2    10         1       18
+T4     P3        2       6   49    5      19    19         4       47
+T5     P4        3       4   35    5       8    14         1       32
+T6     P5        5      57   85   20      53     5        52       80
+Médias -> espera: 25.17 | resposta: 12.00 | retorno: 50.67
+Retorno por processo -> P1: 79 | P2: 18 | P3: 47 | P4: 32 | P5: 80
+CPU (tempo total 85) -> carga útil: 65 (76.5 %) | troca de contexto: 20 (23.5 %) | ociosa: 0 (0.0 %)
+Dispositivo disco (Bloco) -> 4 pedido(s), ocupado 24 (28.2 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (14.1 %)
+Memória (4 molduras, página 4) -> 7 acesso(s), 6 falta(s) (85.7 %), 1 substituição(ões)
+Arquivos -> 14 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 8 de 64 (bloco de 4 B)
+Trocas de contexto: 20 (sobrecarga total 20)
+Throughput: 5 processo(s) em 85 = 0.059 por unidade de tempo
+
+== exp1-mista-rr
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   94   20      52    15         1       94
+T2     P1        0       2   67   12      46     5         2       67
+T3     P2        1       3   50    3      34     9         2       49
+T4     P3        2       5   77    5      45    21         3       75
+T5     P4        3       8   79    5      51    15         5       76
+T6     P5        5      10   91   20      55     5         5       86
+Médias -> espera: 47.17 | resposta: 3.00 | retorno: 74.50
+Retorno por processo -> P1: 94 | P2: 49 | P3: 75 | P4: 76 | P5: 86
+CPU (tempo total 94) -> carga útil: 65 (69.1 %) | troca de contexto: 29 (30.9 %) | ociosa: 0 (0.0 %)
+Dispositivo disco (Bloco) -> 4 pedido(s), ocupado 24 (25.5 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (12.8 %)
+Memória (4 molduras, página 4) -> 7 acesso(s), 6 falta(s) (85.7 %), 1 substituição(ões)
+Arquivos -> 14 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 8 de 64 (bloco de 4 B)
+Trocas de contexto: 29 (sobrecarga total 29)
+Throughput: 5 processo(s) em 94 = 0.053 por unidade de tempo
+
+== exp2-mista-rr-q1
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1  134   20      79    15         1      134
+T2     P1        0       2   94   12      65     5         2       94
+T3     P2        1       3   32    3      16     9         2       31
+T4     P3        2       5   65    5      34    18         3       63
+T5     P4        3       7   60    5      33    14         4       57
+T6     P5        5       9  131   20      81     5         4      126
+Médias -> espera: 51.33 | resposta: 2.67 | retorno: 84.17
+Retorno por processo -> P1: 134 | P2: 31 | P3: 63 | P4: 57 | P5: 126
+CPU (tempo total 134) -> carga útil: 65 (48.5 %) | troca de contexto: 66 (49.3 %) | ociosa: 3 (2.2 %)
+Dispositivo disco (Bloco) -> 4 pedido(s), ocupado 24 (17.9 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (9.0 %)
+Memória (4 molduras, página 4) -> 7 acesso(s), 6 falta(s) (85.7 %), 1 substituição(ões)
+Arquivos -> 14 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 8 de 64 (bloco de 4 B)
+Trocas de contexto: 66 (sobrecarga total 66)
+Throughput: 5 processo(s) em 134 = 0.037 por unidade de tempo
+
+== exp2-mista-rr-q16
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   80   20      41    15         1       80
+T2     P1        0       2   47   12      28     5         2       47
+T3     P2        1       3   68    3      52     9         2       67
+T4     P3        2       5   83    5      51    21         3       81
+T5     P4        3       8   87    5      59    15         5       84
+T6     P5        5      10   59   20      27     5         5       54
+Médias -> espera: 43.00 | resposta: 3.00 | retorno: 68.83
+Retorno por processo -> P1: 80 | P2: 67 | P3: 81 | P4: 84 | P5: 54
+CPU (tempo total 87) -> carga útil: 65 (74.7 %) | troca de contexto: 20 (23.0 %) | ociosa: 2 (2.3 %)
+Dispositivo disco (Bloco) -> 4 pedido(s), ocupado 24 (27.6 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (13.8 %)
+Memória (4 molduras, página 4) -> 7 acesso(s), 6 falta(s) (85.7 %), 1 substituição(ões)
+Arquivos -> 14 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 8 de 64 (bloco de 4 B)
+Trocas de contexto: 20 (sobrecarga total 20)
+Throughput: 5 processo(s) em 87 = 0.057 por unidade de tempo
+
+== exp2-mista-rr-q2
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1  107   20      61    15         1      107
+T2     P1        0       2   81   12      57     5         2       81
+T3     P2        1       3   35    3      19     9         2       34
+T4     P3        2       5   65    5      33    21         3       63
+T5     P4        3       8   70    5      42    15         5       67
+T6     P5        5      10  109   20      68     5         5      104
+Médias -> espera: 46.67 | resposta: 3.00 | retorno: 76.00
+Retorno por processo -> P1: 107 | P2: 34 | P3: 63 | P4: 67 | P5: 104
+CPU (tempo total 109) -> carga útil: 65 (59.6 %) | troca de contexto: 41 (37.6 %) | ociosa: 3 (2.8 %)
+Dispositivo disco (Bloco) -> 4 pedido(s), ocupado 24 (22.0 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (11.0 %)
+Memória (4 molduras, página 4) -> 7 acesso(s), 6 falta(s) (85.7 %), 1 substituição(ões)
+Arquivos -> 14 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 8 de 64 (bloco de 4 B)
+Trocas de contexto: 41 (sobrecarga total 41)
+Throughput: 5 processo(s) em 109 = 0.046 por unidade de tempo
+
+== exp2-mista-rr-q4
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   94   20      52    15         1       94
+T2     P1        0       2   67   12      46     5         2       67
+T3     P2        1       3   50    3      34     9         2       49
+T4     P3        2       5   77    5      45    21         3       75
+T5     P4        3       8   79    5      51    15         5       76
+T6     P5        5      10   91   20      55     5         5       86
+Médias -> espera: 47.17 | resposta: 3.00 | retorno: 74.50
+Retorno por processo -> P1: 94 | P2: 49 | P3: 75 | P4: 76 | P5: 86
+CPU (tempo total 94) -> carga útil: 65 (69.1 %) | troca de contexto: 29 (30.9 %) | ociosa: 0 (0.0 %)
+Dispositivo disco (Bloco) -> 4 pedido(s), ocupado 24 (25.5 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (12.8 %)
+Memória (4 molduras, página 4) -> 7 acesso(s), 6 falta(s) (85.7 %), 1 substituição(ões)
+Arquivos -> 14 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 8 de 64 (bloco de 4 B)
+Trocas de contexto: 29 (sobrecarga total 29)
+Throughput: 5 processo(s) em 94 = 0.053 por unidade de tempo
+
+== exp2-mista-rr-q8
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   81   20      42    15         1       81
+T2     P1        0       2   40   12      21     5         2       40
+T3     P2        1       3   63    3      47     9         2       62
+T4     P3        2       5   84    5      52    21         3       82
+T5     P4        3       8   88    5      60    15         5       85
+T6     P5        5      10   74   20      41     5         5       69
+Médias -> espera: 43.83 | resposta: 3.00 | retorno: 69.83
+Retorno por processo -> P1: 81 | P2: 62 | P3: 82 | P4: 85 | P5: 69
+CPU (tempo total 88) -> carga útil: 65 (73.9 %) | troca de contexto: 21 (23.9 %) | ociosa: 2 (2.3 %)
+Dispositivo disco (Bloco) -> 4 pedido(s), ocupado 24 (27.3 %)
+Dispositivo terminal (Caractere) -> 4 pedido(s), ocupado 12 (13.6 %)
+Memória (4 molduras, página 4) -> 7 acesso(s), 6 falta(s) (85.7 %), 2 substituição(ões)
+Arquivos -> 14 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 8 de 64 (bloco de 4 B)
+Trocas de contexto: 21 (sobrecarga total 21)
+Throughput: 5 processo(s) em 88 = 0.057 por unidade de tempo
+
+== exp3-belady-molduras1
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   74    1       0    60         1       74
+Médias -> espera: 0.00 | resposta: 1.00 | retorno: 74.00
+Retorno por processo -> P1: 74
+CPU (tempo total 74) -> carga útil: 1 (1.4 %) | troca de contexto: 13 (17.6 %) | ociosa: 60 (81.1 %)
+Dispositivo disco (Bloco) -> 0 pedido(s), ocupado 0 (0.0 %)
+Dispositivo terminal (Caractere) -> 0 pedido(s), ocupado 0 (0.0 %)
+Memória (1 molduras, página 4) -> 12 acesso(s), 12 falta(s) (100.0 %), 11 substituição(ões)
+Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de 64 (bloco de 4 B)
+Trocas de contexto: 13 (sobrecarga total 13)
+Throughput: 1 processo(s) em 74 = 0.014 por unidade de tempo
+
+== exp3-belady-molduras2
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   74    1       0    60         1       74
+Médias -> espera: 0.00 | resposta: 1.00 | retorno: 74.00
+Retorno por processo -> P1: 74
+CPU (tempo total 74) -> carga útil: 1 (1.4 %) | troca de contexto: 13 (17.6 %) | ociosa: 60 (81.1 %)
+Dispositivo disco (Bloco) -> 0 pedido(s), ocupado 0 (0.0 %)
+Dispositivo terminal (Caractere) -> 0 pedido(s), ocupado 0 (0.0 %)
+Memória (2 molduras, página 4) -> 12 acesso(s), 12 falta(s) (100.0 %), 10 substituição(ões)
+Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de 64 (bloco de 4 B)
+Trocas de contexto: 13 (sobrecarga total 13)
+Throughput: 1 processo(s) em 74 = 0.014 por unidade de tempo
+
+== exp3-belady-molduras3
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   56    1       0    45         1       56
+Médias -> espera: 0.00 | resposta: 1.00 | retorno: 56.00
+Retorno por processo -> P1: 56
+CPU (tempo total 56) -> carga útil: 1 (1.8 %) | troca de contexto: 10 (17.9 %) | ociosa: 45 (80.4 %)
+Dispositivo disco (Bloco) -> 0 pedido(s), ocupado 0 (0.0 %)
+Dispositivo terminal (Caractere) -> 0 pedido(s), ocupado 0 (0.0 %)
+Memória (3 molduras, página 4) -> 12 acesso(s), 9 falta(s) (75.0 %), 6 substituição(ões)
+Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de 64 (bloco de 4 B)
+Trocas de contexto: 10 (sobrecarga total 10)
+Throughput: 1 processo(s) em 56 = 0.018 por unidade de tempo
+
+== exp3-belady-molduras4
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   62    1       0    50         1       62
+Médias -> espera: 0.00 | resposta: 1.00 | retorno: 62.00
+Retorno por processo -> P1: 62
+CPU (tempo total 62) -> carga útil: 1 (1.6 %) | troca de contexto: 11 (17.7 %) | ociosa: 50 (80.6 %)
+Dispositivo disco (Bloco) -> 0 pedido(s), ocupado 0 (0.0 %)
+Dispositivo terminal (Caractere) -> 0 pedido(s), ocupado 0 (0.0 %)
+Memória (4 molduras, página 4) -> 12 acesso(s), 10 falta(s) (83.3 %), 6 substituição(ões)
+Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de 64 (bloco de 4 B)
+Trocas de contexto: 11 (sobrecarga total 11)
+Throughput: 1 processo(s) em 62 = 0.016 por unidade de tempo
+
+== exp3-belady-molduras5
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   32    1       0    25         1       32
+Médias -> espera: 0.00 | resposta: 1.00 | retorno: 32.00
+Retorno por processo -> P1: 32
+CPU (tempo total 32) -> carga útil: 1 (3.1 %) | troca de contexto: 6 (18.8 %) | ociosa: 25 (78.1 %)
+Dispositivo disco (Bloco) -> 0 pedido(s), ocupado 0 (0.0 %)
+Dispositivo terminal (Caractere) -> 0 pedido(s), ocupado 0 (0.0 %)
+Memória (5 molduras, página 4) -> 12 acesso(s), 5 falta(s) (41.7 %), 0 substituição(ões)
+Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de 64 (bloco de 4 B)
+Trocas de contexto: 6 (sobrecarga total 6)
+Throughput: 1 processo(s) em 32 = 0.031 por unidade de tempo
+
+== exp3-belady-molduras6
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   32    1       0    25         1       32
+Médias -> espera: 0.00 | resposta: 1.00 | retorno: 32.00
+Retorno por processo -> P1: 32
+CPU (tempo total 32) -> carga útil: 1 (3.1 %) | troca de contexto: 6 (18.8 %) | ociosa: 25 (78.1 %)
+Dispositivo disco (Bloco) -> 0 pedido(s), ocupado 0 (0.0 %)
+Dispositivo terminal (Caractere) -> 0 pedido(s), ocupado 0 (0.0 %)
+Memória (6 molduras, página 4) -> 12 acesso(s), 5 falta(s) (41.7 %), 0 substituição(ões)
+Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de 64 (bloco de 4 B)
+Trocas de contexto: 6 (sobrecarga total 6)
+Throughput: 1 processo(s) em 32 = 0.031 por unidade de tempo
+

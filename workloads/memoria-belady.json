@@ -1,0 +1,69 @@
+{
+  "descricao": "Experimento 3: sequência de páginas 1,2,3,4,1,2,5,1,2,3,4,5 (página de 4 bytes: endereço = página x 4). Com FIFO, 3 molduras dão 9 faltas e 4 molduras dão 10 (anomalia de Belady).",
+  "processos": [
+    {
+      "identificador": "P1",
+      "tempoChegada": 0,
+      "prioridade": 1,
+      "threads": [
+        {
+          "identificador": "T1",
+          "operacoes": [
+            {
+              "tipo": "memoria",
+              "endereco": 4
+            },
+            {
+              "tipo": "memoria",
+              "endereco": 8
+            },
+            {
+              "tipo": "memoria",
+              "endereco": 12
+            },
+            {
+              "tipo": "memoria",
+              "endereco": 16
+            },
+            {
+              "tipo": "memoria",
+              "endereco": 4
+            },
+            {
+              "tipo": "memoria",
+              "endereco": 8
+            },
+            {
+              "tipo": "memoria",
+              "endereco": 20
+            },
+            {
+              "tipo": "memoria",
+              "endereco": 4
+            },
+            {
+              "tipo": "memoria",
+              "endereco": 8
+            },
+            {
+              "tipo": "memoria",
+              "endereco": 12
+            },
+            {
+              "tipo": "memoria",
+              "endereco": 16
+            },
+            {
+              "tipo": "memoria",
+              "endereco": 20
+            },
+            {
+              "tipo": "cpu",
+              "duracao": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

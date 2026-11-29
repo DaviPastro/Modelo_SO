@@ -1,0 +1,88 @@
+﻿[0000] CONFIGURACAO     SIM    carga=workloads/memoria-belady.json algoritmo=fcfs quantum=4 troca=1 pagina=4 molduras=6 falta-pagina=5 disco=6 terminal=3 semente=42
+[0000] CHEGADA          P1     processo chegou (prioridade 1, 1 thread(s))
+[0000] ADMISSAO         T1     Novo -> Pronto: thread entrou na fila de prontos
+[0000] ESTADO_PROCESSO  P1     Novo -> Pronto: causado por ADMISSAO de T1
+[0000] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0001] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0001] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0001] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0001] FALTA_PAGINA     T1     lógico 4 = página 1 (ausente); atendimento leva 5
+[0001] BLOQUEIO         T1     Executando -> Bloqueado: aguardando a página 1
+[0001] ESTADO_PROCESSO  P1     Executando -> Bloqueado: causado por BLOQUEIO de T1
+[0006] CARGA_PAGINA     P1     página 1 carregada na moldura 0
+[0006] DESBLOQUEIO      T1     Bloqueado -> Pronto: página 1 disponível na memória
+[0006] ESTADO_PROCESSO  P1     Bloqueado -> Pronto: causado por DESBLOQUEIO de T1
+[0006] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0007] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=0, restante=0)
+[0007] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0007] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0007] ACESSO_MEMORIA   T1     acerto: lógico 4 = página 1 + deslocamento 0 -> moldura 0 -> físico 0
+[0007] FALTA_PAGINA     T1     lógico 8 = página 2 (ausente); atendimento leva 5
+[0007] BLOQUEIO         T1     Executando -> Bloqueado: aguardando a página 2
+[0007] ESTADO_PROCESSO  P1     Executando -> Bloqueado: causado por BLOQUEIO de T1
+[0012] CARGA_PAGINA     P1     página 2 carregada na moldura 1
+[0012] DESBLOQUEIO      T1     Bloqueado -> Pronto: página 2 disponível na memória
+[0012] ESTADO_PROCESSO  P1     Bloqueado -> Pronto: causado por DESBLOQUEIO de T1
+[0012] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0013] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=1, restante=0)
+[0013] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0013] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0013] ACESSO_MEMORIA   T1     acerto: lógico 8 = página 2 + deslocamento 0 -> moldura 1 -> físico 4
+[0013] FALTA_PAGINA     T1     lógico 12 = página 3 (ausente); atendimento leva 5
+[0013] BLOQUEIO         T1     Executando -> Bloqueado: aguardando a página 3
+[0013] ESTADO_PROCESSO  P1     Executando -> Bloqueado: causado por BLOQUEIO de T1
+[0018] CARGA_PAGINA     P1     página 3 carregada na moldura 2
+[0018] DESBLOQUEIO      T1     Bloqueado -> Pronto: página 3 disponível na memória
+[0018] ESTADO_PROCESSO  P1     Bloqueado -> Pronto: causado por DESBLOQUEIO de T1
+[0018] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0019] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=2, restante=0)
+[0019] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0019] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0019] ACESSO_MEMORIA   T1     acerto: lógico 12 = página 3 + deslocamento 0 -> moldura 2 -> físico 8
+[0019] FALTA_PAGINA     T1     lógico 16 = página 4 (ausente); atendimento leva 5
+[0019] BLOQUEIO         T1     Executando -> Bloqueado: aguardando a página 4
+[0019] ESTADO_PROCESSO  P1     Executando -> Bloqueado: causado por BLOQUEIO de T1
+[0024] CARGA_PAGINA     P1     página 4 carregada na moldura 3
+[0024] DESBLOQUEIO      T1     Bloqueado -> Pronto: página 4 disponível na memória
+[0024] ESTADO_PROCESSO  P1     Bloqueado -> Pronto: causado por DESBLOQUEIO de T1
+[0024] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0025] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=3, restante=0)
+[0025] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0025] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0025] ACESSO_MEMORIA   T1     acerto: lógico 16 = página 4 + deslocamento 0 -> moldura 3 -> físico 12
+[0025] ACESSO_MEMORIA   T1     acerto: lógico 4 = página 1 + deslocamento 0 -> moldura 0 -> físico 0
+[0025] ACESSO_MEMORIA   T1     acerto: lógico 8 = página 2 + deslocamento 0 -> moldura 1 -> físico 4
+[0025] FALTA_PAGINA     T1     lógico 20 = página 5 (ausente); atendimento leva 5
+[0025] BLOQUEIO         T1     Executando -> Bloqueado: aguardando a página 5
+[0025] ESTADO_PROCESSO  P1     Executando -> Bloqueado: causado por BLOQUEIO de T1
+[0030] CARGA_PAGINA     P1     página 5 carregada na moldura 4
+[0030] DESBLOQUEIO      T1     Bloqueado -> Pronto: página 5 disponível na memória
+[0030] ESTADO_PROCESSO  P1     Bloqueado -> Pronto: causado por DESBLOQUEIO de T1
+[0030] INICIO_TROCA     T1     CPU carregando o contexto da thread (custo 1)
+[0031] FIM_TROCA        T1     contexto restaurado da pilha lógica (PC=6, restante=0)
+[0031] DESPACHO         T1     Pronto -> Executando: thread assumiu a CPU
+[0031] ESTADO_PROCESSO  P1     Pronto -> Executando: causado por DESPACHO de T1
+[0031] ACESSO_MEMORIA   T1     acerto: lógico 20 = página 5 + deslocamento 0 -> moldura 4 -> físico 16
+[0031] ACESSO_MEMORIA   T1     acerto: lógico 4 = página 1 + deslocamento 0 -> moldura 0 -> físico 0
+[0031] ACESSO_MEMORIA   T1     acerto: lógico 8 = página 2 + deslocamento 0 -> moldura 1 -> físico 4
+[0031] ACESSO_MEMORIA   T1     acerto: lógico 12 = página 3 + deslocamento 0 -> moldura 2 -> físico 8
+[0031] ACESSO_MEMORIA   T1     acerto: lógico 16 = página 4 + deslocamento 0 -> moldura 3 -> físico 12
+[0031] ACESSO_MEMORIA   T1     acerto: lógico 20 = página 5 + deslocamento 0 -> moldura 4 -> físico 16
+[0031] EXECUCAO_CPU     T1     executando surto de CPU por 1 unidade(s)
+[0032] FIM_SURTO_CPU    T1     surto concluído (PC agora = 13)
+[0032] FINALIZACAO      T1     Executando -> Finalizado: todas as operações foram concluídas
+[0032] FIM_PROCESSO     P1     Executando -> Finalizado: causado por FINALIZACAO de T1
+[0032] LIBERACAO_MEMORIA P1     5 moldura(s) devolvida(s) à memória
+
+===== MÉTRICAS =====
+Thread Proc   Cheg  1oDesp  Fim  CPU  Espera  Bloq  Resposta  Retorno
+T1     P1        0       1   32    1       0    25         1       32
+Médias -> espera: 0.00 | resposta: 1.00 | retorno: 32.00
+Retorno por processo -> P1: 32
+CPU (tempo total 32) -> carga útil: 1 (3.1 %) | troca de contexto: 6 (18.8 %) | ociosa: 25 (78.1 %)
+Dispositivo disco (Bloco) -> 0 pedido(s), ocupado 0 (0.0 %)
+Dispositivo terminal (Caractere) -> 0 pedido(s), ocupado 0 (0.0 %)
+Memória (6 molduras, página 4) -> 12 acesso(s), 5 falta(s) (41.7 %), 0 substituição(ões)
+Arquivos -> 0 operação(ões) com sucesso, 0 inválida(s) | blocos usados: 0 de 64 (bloco de 4 B)
+Trocas de contexto: 6 (sobrecarga total 6)
+Throughput: 1 processo(s) em 32 = 0.031 por unidade de tempo

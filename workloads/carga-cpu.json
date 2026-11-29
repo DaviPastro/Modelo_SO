@@ -1,0 +1,52 @@
+{
+  "descricao": "Carga limitada por CPU: surtos longos e quase nenhuma E/S.",
+  "processos": [
+    {
+      "identificador": "P1",
+      "tempoChegada": 0,
+      "prioridade": 3,
+      "threads": [
+        {
+          "identificador": "T1",
+          "operacoes": [
+            { "tipo": "cpu", "duracao": 10 },
+            { "tipo": "es", "dispositivo": "terminal", "bloqueante": false },
+            { "tipo": "cpu", "duracao": 6 }
+          ]
+        }
+      ]
+    },
+    {
+      "identificador": "P2",
+      "tempoChegada": 1,
+      "prioridade": 1,
+      "threads": [
+        { "identificador": "T2", "operacoes": [ { "tipo": "cpu", "duracao": 8 } ] },
+        { "identificador": "T3", "operacoes": [ { "tipo": "cpu", "duracao": 7 } ] }
+      ]
+    },
+    {
+      "identificador": "P3",
+      "tempoChegada": 2,
+      "prioridade": 2,
+      "threads": [
+        { "identificador": "T4", "operacoes": [ { "tipo": "cpu", "duracao": 12 } ] }
+      ]
+    },
+    {
+      "identificador": "P4",
+      "tempoChegada": 4,
+      "prioridade": 4,
+      "threads": [
+        {
+          "identificador": "T5",
+          "operacoes": [
+            { "tipo": "cpu", "duracao": 5 },
+            { "tipo": "memoria", "endereco": 0 },
+            { "tipo": "cpu", "duracao": 4 }
+          ]
+        }
+      ]
+    }
+  ]
+}
