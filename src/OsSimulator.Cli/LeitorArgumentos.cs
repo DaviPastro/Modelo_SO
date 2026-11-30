@@ -2,10 +2,7 @@ using OsSimulator.Core;
 
 namespace OsSimulator.Cli;
 
-/// <summary>
-/// Converte os argumentos da linha de comando ("--opcao valor") em uma ConfiguracaoSimulacao.
-/// Só cuida da sintaxe; as regras de valores válidos ficam em ConfiguracaoSimulacao.Validar().
-/// </summary>
+// CLI: --opcao valor -> ConfiguracaoSimulacao (só sintaxe)
 internal static class LeitorArgumentos
 {
     public const string Uso = """
@@ -45,7 +42,7 @@ internal static class LeitorArgumentos
             if (!opcoesUsadas.Add(opcao))
                 throw new ArgumentException($"A opção {opcao} foi informada mais de uma vez.");
 
-            // "with" cria uma cópia da configuração alterando só o campo indicado.
+            // "with": cópia alterando um campo
             configuracao = opcao.ToLowerInvariant() switch
             {
                 "--carga" => configuracao with { ArquivoCarga = valor },

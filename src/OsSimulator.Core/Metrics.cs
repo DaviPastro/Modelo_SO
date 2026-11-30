@@ -2,7 +2,7 @@ using static System.FormattableString;
 
 namespace OsSimulator.Core;
 
-/// <summary>Métricas de uma thread. Todos os tempos estão no clock lógico.</summary>
+// Métricas por thread (tempo lógico)
 public sealed record MetricasThread(
     string Thread,
     string Processo,
@@ -13,33 +13,33 @@ public sealed record MetricasThread(
     int Espera,
     int Bloqueado)
 {
-    /// <summary>Tempo de retorno: da chegada até a finalização.</summary>
+    // retorno = fim - chegada
     public int Retorno => Finalizacao - Chegada;
 
-    /// <summary>Tempo de resposta: da chegada até a primeira vez que executou na CPU.</summary>
+    // resposta = 1º despacho - chegada
     public int Resposta => PrimeiroDespacho - Chegada;
 }
 
-/// <summary>Uso de um dispositivo de E/S.</summary>
+// uso do dispositivo
 public sealed record MetricasDispositivo(string Dispositivo, TipoDispositivo Tipo, int Atendidas, int TempoOcupado, double Utilizacao);
 
-/// <summary>Uso da memória paginada.</summary>
+// uso da memória
 public sealed record MetricasMemoria(int NumeroMolduras, int TamanhoPagina, int Acessos, int Faltas, int Substituicoes)
 {
-    /// <summary>Faltas por acesso concluído (cada operação de memória conta uma vez, mesmo se precisou esperar a página).</summary>
+    // faltas / acessos
     public double TaxaFaltas => Acessos == 0 ? 0 : (double)Faltas / Acessos;
 }
 
-/// <summary>Uso do sistema de arquivos.</summary>
+// uso do sistema de arquivos
 public sealed record MetricasArquivos(int OperacoesComSucesso, int OperacoesInvalidas, int BlocosUsados, int TotalBlocos);
 
-/// <summary>Tempo de retorno de um processo: da chegada até a finalização da sua última thread.</summary>
+// retorno do processo (última thread)
 public sealed record MetricasProcesso(string Processo, int Chegada, int Finalizacao)
 {
     public int Retorno => Finalizacao - Chegada;
 }
 
-/// <summary>Métricas gerais de uma execução, calculadas a partir da carga e do motor ao final da simulação.</summary>
+// Métricas gerais, calculadas no fim
 public sealed record MetricasSimulacao(
     int TempoTotal,
     int TempoUtilCpu,
@@ -51,13 +51,13 @@ public sealed record MetricasSimulacao(
     MetricasMemoria Memoria,
     MetricasArquivos Arquivos)
 {
-    public int TempoOcioso => TempoTotal - TempoUtilCpu - TempoTrocas;
+    public int TempoOcioso => TempoTotal - TempoUtilCpu - TempoTrocas;   // útil + troca + ocioso = total
 
     public double UtilizacaoCpu => Proporcao(TempoUtilCpu, TempoTotal);
     public double ProporcaoSobrecarga => Proporcao(TempoTrocas, TempoTotal);
     public double ProporcaoOciosa => Proporcao(TempoOcioso, TempoTotal);
 
-    /// <summary>Processos concluídos por unidade de tempo simulado.</summary>
+    // throughput = processos / tempo
     public double Throughput => Proporcao(Processos.Count, TempoTotal);
 
     public double RetornoMedio => Threads.Count == 0 ? 0 : Threads.Average(t => t.Retorno);
@@ -114,7 +114,7 @@ public sealed record MetricasSimulacao(
                 SistemaArquivos.TotalBlocos));
     }
 
-    /// <summary>Linhas de texto prontas para exibir no terminal (sempre com ponto decimal, para ser reproduzível).</summary>
+    // saída formatada (Invariant = ponto decimal)
     public IEnumerable<string> Formatar()
     {
         yield return "===== MÉTRICAS =====";

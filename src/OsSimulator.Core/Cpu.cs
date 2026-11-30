@@ -1,18 +1,16 @@
 namespace OsSimulator.Core;
 
-/// <summary>
-/// Registradores simulados: o mínimo necessário para retomar uma thread de onde ela parou.
-/// </summary>
+// Registradores simulados (contexto da thread)
 public sealed class ContextoCpu
 {
-    /// <summary>Índice da operação atual da thread (contador de programa lógico).</summary>
+    // PC: índice da operação atual
     public int ContadorPrograma { get; internal set; }
 
-    /// <summary>Quanto falta do surto de CPU atual. Zero significa "surto ainda não iniciado".</summary>
+    // restante do surto; 0 = surto não iniciado
     public int TempoRestante { get; internal set; }
 }
 
-/// <summary>A CPU simulada (uma única CPU).</summary>
+// CPU única
 public sealed class Cpu
 {
     public BlocoControleThread? ThreadAtual { get; private set; }
@@ -23,12 +21,12 @@ public sealed class Cpu
     public int QuantidadeTrocasContexto { get; private set; }
     public int TempoTotalTrocasContexto { get; private set; }
 
-    /// <summary>Tempo em que a CPU executou carga útil (surtos das threads).</summary>
+    // tempo útil (métrica)
     public int TempoUtil { get; private set; }
 
     internal void RegistrarTempoUtil(int duracao) => TempoUtil += duracao;
 
-    /// <summary>A CPU fica reservada para a thread, mas ainda não executa nada dela.</summary>
+    // início da troca: reserva a CPU e conta a troca
     internal void IniciarTrocaDeContexto(BlocoControleThread thread, int custo)
     {
         if (!Livre) throw new InvalidOperationException("A CPU já está ocupada.");
@@ -38,24 +36,21 @@ public sealed class Cpu
         TempoTotalTrocasContexto += custo;
     }
 
-    /// <summary>Restaura o contexto: desempilha os registradores da pilha lógica da thread.</summary>
+    // fim da troca: POP do contexto
     internal void ConcluirTrocaDeContexto()
     {
         Registradores = ThreadAtual!.PilhaLogica.Pop();
         EmTrocaDeContexto = false;
     }
 
-    /// <summary>
-    /// Salva o contexto: empilha os registradores na pilha lógica da thread e libera a CPU.
-    /// Será usado quando a thread sair da CPU sem terminar (preempção na etapa 3, bloqueio na etapa 4).
-    /// </summary>
+    // PUSH do contexto e libera a CPU (preempção/bloqueio)
     internal void SalvarContextoELiberar()
     {
         ThreadAtual!.PilhaLogica.Push(Registradores!);
         Liberar();
     }
 
-    /// <summary>Libera a CPU sem salvar nada (usado quando a thread termina).</summary>
+    // libera sem salvar (thread terminou)
     internal void Liberar()
     {
         ThreadAtual = null;

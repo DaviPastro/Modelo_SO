@@ -1,11 +1,10 @@
 namespace OsSimulator.Core;
 
-// Estados do ciclo de vida (Tanenbaum, seção 2.1.5).
-// "Bloqueado" passa a ser usado na etapa de E/S (thread esperando um dispositivo ou uma página).
+// Estados (Tanenbaum 2.1.5)
 public enum EstadoProcesso { Novo, Pronto, Executando, Bloqueado, Finalizado }
 public enum EstadoThread { Novo, Pronto, Executando, Bloqueado, Finalizado }
 
-/// <summary>PCB: o que o "SO" guarda sobre cada processo.</summary>
+// PCB: recursos do processo
 public sealed class BlocoControleProcesso
 {
     public BlocoControleProcesso(string identificador, int tempoChegada, int prioridade)
@@ -19,32 +18,29 @@ public sealed class BlocoControleProcesso
     public int TempoChegada { get; }
     public int Prioridade { get; }
 
-    /// <summary>Instante lógico em que o processo foi admitido. Nulo enquanto ainda não chegou.</summary>
+    // instante de admissão
     public int? TempoCriacao { get; internal set; }
 
     public EstadoProcesso Estado { get; private set; } = EstadoProcesso.Novo;
 
-    /// <summary>Contador de programa lógico do processo: total de operações já concluídas por suas threads.</summary>
+    // total de operações concluídas
     public int ContadorProgramaLogico { get; internal set; }
 
-    /// <summary>Instante em que a última thread terminou (usado no tempo de retorno do processo).</summary>
+    // fim da última thread
     public int? TempoFinalizacao { get; internal set; }
 
-    /// <summary>Referência ao espaço de endereçamento: a tabela de páginas do processo (compartilhada pelas threads).</summary>
+    // tabela de páginas (compartilhada pelas threads)
     public EspacoEnderecamento EspacoEnderecamento { get; } = new();
 
-    /// <summary>Quantas faltas de página as threads deste processo causaram.</summary>
+    // faltas de página do processo
     public int FaltasPagina { get; internal set; }
 
-    /// <summary>Tabela de arquivos abertos do processo: descritor → entrada da tabela global.</summary>
+    // descritores -> tabela global
     public SortedDictionary<int, ArquivoAberto> TabelaDescritores { get; } = new();
 
     public List<BlocoControleThread> Threads { get; } = [];
 
-    /// <summary>
-    /// O estado do processo é derivado do estado das suas threads.
-    /// Retorna true se o estado mudou, para que o motor registre a mudança no log.
-    /// </summary>
+    // estado derivado das threads; true = mudou
     internal bool AtualizarEstado()
     {
         var anterior = Estado;
@@ -59,7 +55,7 @@ public sealed class BlocoControleProcesso
     }
 }
 
-/// <summary>TCB: o que o "SO" guarda sobre cada thread (a unidade que disputa a CPU).</summary>
+// TCB: execução da thread (unidade escalonada)
 public sealed class BlocoControleThread
 {
     public BlocoControleThread(string identificador, BlocoControleProcesso processo, IReadOnlyList<Operacao> operacoes)
@@ -67,7 +63,7 @@ public sealed class BlocoControleThread
         Identificador = identificador;
         Processo = processo;
         Operacoes = operacoes;
-        PilhaLogica.Push(new ContextoCpu()); // contexto inicial: a thread começa na operação 0
+        PilhaLogica.Push(new ContextoCpu());   // contexto inicial (PC = 0)
     }
 
     public string Identificador { get; }
@@ -75,38 +71,34 @@ public sealed class BlocoControleThread
     public IReadOnlyList<Operacao> Operacoes { get; }
     public EstadoThread Estado { get; internal set; } = EstadoThread.Novo;
 
-    /// <summary>
-    /// Pilha lógica da thread. Quando a thread sai da CPU, seus registradores são empilhados aqui;
-    /// quando volta, são desempilhados (Tanenbaum, seção 2.1.6).
-    /// </summary>
+    // pilha lógica: PUSH ao sair, POP ao voltar
     public Stack<ContextoCpu> PilhaLogica { get; } = new();
 
-    // ---- Contabilidade (Tanenbaum, fig. 2.4: "tempo de CPU usado", "momento em que iniciou")
-    // Esses valores alimentam as métricas ao final da simulação.
+    // ---- Contabilidade (métricas)
 
     public int TempoChegada => Processo.TempoChegada;
 
-    /// <summary>Primeira vez que a thread começou a executar (para o tempo de resposta).</summary>
+    // 1º despacho (tempo de resposta)
     public int? TempoPrimeiroDespacho { get; internal set; }
 
     public int? TempoFinalizacao { get; internal set; }
 
-    /// <summary>Soma dos intervalos em que a thread ficou na fila de prontos.</summary>
+    // total na fila de prontos
     public int TempoEspera { get; internal set; }
 
-    /// <summary>Tempo de CPU útil (carga) consumido pela thread.</summary>
+    // CPU útil consumida
     public int TempoCpu { get; internal set; }
 
-    /// <summary>Instante em que a thread entrou na fila de prontos pela última vez (nulo se não está na fila).</summary>
+    // início da espera atual; null = fora da fila
     internal int? InicioEsperaAtual { get; set; }
 
-    /// <summary>Soma dos intervalos em que a thread ficou bloqueada esperando E/S.</summary>
+    // total bloqueada
     public int TempoBloqueado { get; internal set; }
 
-    /// <summary>Instante em que a thread bloqueou pela última vez (nulo se não está bloqueada).</summary>
+    // início do bloqueio atual; null = não bloqueada
     internal int? InicioBloqueioAtual { get; set; }
 
-    /// <summary>Resultados de E/S não bloqueante, entregues quando o dispositivo termina.</summary>
+    // resultados de E/S não bloqueante
     public List<ResultadoEs> ResultadosEs { get; } = [];
 }
 

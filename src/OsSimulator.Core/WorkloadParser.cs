@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace OsSimulator.Core;
 
-/// <summary>Lê o arquivo JSON da carga de trabalho, valida e monta os PCBs e TCBs.</summary>
+// Lê e valida o JSON; monta PCBs e TCBs
 public static class LeitorCargaTrabalho
 {
     private static readonly JsonSerializerOptions OpcoesJson = new() { PropertyNameCaseInsensitive = true };
@@ -58,7 +58,7 @@ public static class LeitorCargaTrabalho
         return new BlocoControleThread(origem.Identificador, processo, operacoes);
     }
 
-    /// <summary>Converte uma operação do JSON no objeto correspondente. Novos tipos entram aqui.</summary>
+    // JSON -> Operacao (cpu, es, memoria, arquivo)
     private static Operacao CriarOperacao(EntradaOperacao entrada, string idThread)
     {
         switch (entrada.Tipo?.ToLowerInvariant())
@@ -122,7 +122,7 @@ public static class LeitorCargaTrabalho
         return new OperacaoArquivo(acao, entrada.Caminho, bytes, modo, permissoes);
     }
 
-    // Classes que espelham o formato do JSON (usadas só durante a leitura).
+    // DTOs do JSON
     private sealed class EntradaCarga
     {
         public List<EntradaProcesso>? Processos { get; set; }
@@ -147,9 +147,9 @@ public static class LeitorCargaTrabalho
         public string? Tipo { get; set; }
         public int Duracao { get; set; }
         public string? Dispositivo { get; set; }
-        public bool? Bloqueante { get; set; }   // se omitido, a E/S é bloqueante
-        public int? Endereco { get; set; }      // endereço lógico (operação de memória)
-        public string? Acao { get; set; }       // operação de arquivo: criar, abrir, ler...
+        public bool? Bloqueante { get; set; }   // padrão: bloqueante
+        public int? Endereco { get; set; }   // endereço lógico
+        public string? Acao { get; set; }   // ação de arquivo
         public string? Caminho { get; set; }
         public int? Bytes { get; set; }
         public string? Modo { get; set; }       // abertura: r ou rw

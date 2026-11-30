@@ -1,20 +1,17 @@
 namespace OsSimulator.Core;
 
-/// <summary>
-/// Política de escalonamento: decide QUAL thread pronta usa a CPU em seguida e POR QUANTO TEMPO.
-/// O motor (mecanismo) apenas obedece: não sabe qual política está em uso (Tanenbaum, seção 3.6.6).
-/// </summary>
+// Política: QUAL thread e POR QUANTO TEMPO (mecanismo × política)
 public interface IEscalonador
 {
     void Enfileirar(BlocoControleThread thread);
     BlocoControleThread? SelecionarProxima();
     bool PossuiThreadsProntas { get; }
 
-    /// <summary>Fatia máxima de CPU por despacho. Nulo = política não preemptiva (roda até bloquear ou terminar).</summary>
+    // quantum; null = não preemptivo
     int? Quantum { get; }
 }
 
-/// <summary>FCFS (seção 2.4.4): a primeira thread que entrou na fila é a primeira a sair. Não preemptivo.</summary>
+// FCFS: fila simples, não preemptivo
 public sealed class EscalonadorFcfs : IEscalonador
 {
     private readonly Queue<BlocoControleThread> _filaProntos = new();
@@ -27,10 +24,7 @@ public sealed class EscalonadorFcfs : IEscalonador
     public BlocoControleThread? SelecionarProxima() => _filaProntos.Count == 0 ? null : _filaProntos.Dequeue();
 }
 
-/// <summary>
-/// Round Robin (seção 2.4.5): fila circular. Cada thread usa a CPU por no máximo um quantum;
-/// se não terminou, volta para o FIM da fila.
-/// </summary>
+// Round Robin: mesma fila + quantum; motor devolve ao fim da fila
 public sealed class EscalonadorRoundRobin : IEscalonador
 {
     private readonly Queue<BlocoControleThread> _filaProntos = new();
@@ -49,10 +43,7 @@ public sealed class EscalonadorRoundRobin : IEscalonador
     public BlocoControleThread? SelecionarProxima() => _filaProntos.Count == 0 ? null : _filaProntos.Dequeue();
 }
 
-/// <summary>
-/// Prioridades não preemptivo (seção 2.4.5): sai primeiro a thread de MENOR número de prioridade
-/// (a prioridade vem do processo). Empate: quem entrou primeiro na fila (FIFO).
-/// </summary>
+// Prioridade: menor número primeiro; empate por sequência (FIFO)
 public sealed class EscalonadorPrioridade : IEscalonador
 {
     private long _sequencia;
@@ -67,7 +58,7 @@ public sealed class EscalonadorPrioridade : IEscalonador
     public BlocoControleThread? SelecionarProxima() => _filaProntos.Count == 0 ? null : _filaProntos.Dequeue();
 }
 
-/// <summary>Cria o escalonador a partir do nome do algoritmo informado na configuração.</summary>
+// Fábrica: --algoritmo -> política
 public static class FabricaEscalonador
 {
     public static IEscalonador Criar(ConfiguracaoSimulacao configuracao) => configuracao.Algoritmo switch

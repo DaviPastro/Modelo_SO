@@ -4,10 +4,7 @@ public enum TipoNo { Arquivo, Diretorio }
 
 public enum AcaoArquivo { Criar, CriarDiretorio, Abrir, Ler, Escrever, Fechar, Remover, Listar }
 
-/// <summary>
-/// Nó-i simplificado (Tanenbaum, seção 4.3.2): os atributos de um arquivo ou diretório
-/// e onde estão os seus dados (o primeiro bloco da cadeia).
-/// </summary>
+// Nó-i: atributos + início da cadeia de blocos
 public sealed class NoI
 {
     internal NoI(int numero, string nome, TipoNo tipo, string permissoes, int agora, NoI? pai)
@@ -26,7 +23,7 @@ public sealed class NoI
     public string Nome { get; }
     public TipoNo Tipo { get; }
 
-    /// <summary>"r" (somente leitura) ou "rw" (leitura e escrita).</summary>
+    // "r" ou "rw"
     public string Permissoes { get; }
     public bool PermiteEscrita => Permissoes == "rw";
 
@@ -35,20 +32,17 @@ public sealed class NoI
     public int ModificadoEm { get; internal set; }
     public int AcessadoEm { get; internal set; }
 
-    /// <summary>Início da cadeia de blocos (alocação encadeada). Nulo = arquivo vazio.</summary>
+    // 1º bloco da cadeia; null = vazio
     public int? PrimeiroBloco { get; internal set; }
     public int QuantidadeBlocos { get; internal set; }
 
     public NoI? Pai { get; }
 
-    /// <summary>Entradas do diretório (nome → nó-i). Vazio para arquivos.</summary>
+    // filhos do diretório (nome -> nó-i)
     public SortedDictionary<string, NoI> Filhos { get; } = new(StringComparer.Ordinal);
 }
 
-/// <summary>
-/// Entrada da tabela GLOBAL de arquivos abertos: qual arquivo, em que modo e a posição atual de leitura/escrita.
-/// O descritor de cada processo aponta para uma destas entradas.
-/// </summary>
+// Tabela global de abertos: nó-i, modo, posição
 public sealed class ArquivoAberto
 {
     internal ArquivoAberto(NoI no, string caminho, string modo)
@@ -64,20 +58,16 @@ public sealed class ArquivoAberto
     public int Posicao { get; internal set; }
 }
 
-/// <summary>Resposta de uma operação: deu certo? mensagem para o log; precisa acessar o disco?</summary>
+// resultado: sucesso, mensagem, usa disco?
 public sealed record ResultadoArquivo(bool Sucesso, string Mensagem, bool UsaDisco = false);
 
-/// <summary>
-/// Sistema de arquivos em memória: árvore de diretórios a partir da raiz, nós-i,
-/// alocação ENCADEADA de blocos (cada bloco guarda o número do próximo — Tanenbaum, seção 4.3.2)
-/// e tabela global de arquivos abertos.
-/// </summary>
+// Sistema de arquivos: árvore, nós-i, alocação encadeada
 public sealed class SistemaArquivos
 {
     public const int TamanhoBloco = 4;
     public const int TotalBlocos = 64;
 
-    // O "disco" do sistema de arquivos: para cada bloco, se está ocupado e qual é o próximo da cadeia.
+    // disco lógico: ocupado? + próximo bloco (encadeamento)
     private readonly bool[] _blocoOcupado = new bool[TotalBlocos];
     private readonly int?[] _proximoBloco = new int?[TotalBlocos];
 
@@ -97,7 +87,7 @@ public sealed class SistemaArquivos
     public int OperacoesComSucesso { get; private set; }
     public int OperacoesInvalidas { get; private set; }
 
-    /// <summary>Ponto de entrada: executa uma operação da carga para o processo informado.</summary>
+    // ponto de entrada: despacha pela ação
     public ResultadoArquivo Executar(BlocoControleProcesso processo, OperacaoArquivo operacao, int agora)
     {
         var resultado = operacao.Acao switch
@@ -118,7 +108,7 @@ public sealed class SistemaArquivos
         return resultado;
     }
 
-    /// <summary>Fecha todos os descritores de um processo que terminou. Retorna quantos foram fechados.</summary>
+    // fecha tudo do processo finalizado
     public int FecharTodos(BlocoControleProcesso processo)
     {
         var descritores = processo.TabelaDescritores.Keys.ToList();
@@ -127,7 +117,7 @@ public sealed class SistemaArquivos
         return descritores.Count;
     }
 
-    /// <summary>Segue os "ponteiros" a partir do primeiro bloco e devolve a cadeia completa.</summary>
+    // percorre a cadeia de blocos
     public IReadOnlyList<int> CadeiaDeBlocos(NoI no)
     {
         var cadeia = new List<int>();
@@ -179,7 +169,7 @@ public sealed class SistemaArquivos
         if (DescritorDe(processo, caminhoNormal) is not null)
             return Erro($"'{caminhoNormal}' já está aberto por {processo.Identificador}");
 
-        // 1) nova entrada na tabela global; 2) menor descritor livre na tabela do processo aponta para ela.
+        // entrada global + menor descritor livre no processo
         var aberto = new ArquivoAberto(no, caminhoNormal, modo);
         _tabelaGlobal.Add(aberto);
 
@@ -221,13 +211,15 @@ public sealed class SistemaArquivos
             return Erro($"escrita em '{caminhoNormal}', que não está aberto por {processo.Identificador}");
 
         var aberto = processo.TabelaDescritores[descritor.Value];
+        // precisa de modo rw
         if (aberto.Modo != "rw")
             return Erro($"descritor {descritor}: '{caminhoNormal}' foi aberto somente para leitura");
 
         var no = aberto.No;
         var novoTamanho = Math.Max(no.Tamanho, aberto.Posicao + bytes);
-        var blocosNecessarios = (novoTamanho + TamanhoBloco - 1) / TamanhoBloco;   // divisão arredondando para cima
+        var blocosNecessarios = (novoTamanho + TamanhoBloco - 1) / TamanhoBloco;   // arredonda para cima
         var faltam = blocosNecessarios - no.QuantidadeBlocos;
+        // disco cheio
         if (faltam > BlocosLivres)
             return Erro($"disco cheio: '{caminhoNormal}' precisaria de mais {faltam} bloco(s), mas há {BlocosLivres} livre(s)");
 
@@ -269,7 +261,7 @@ public sealed class SistemaArquivos
         if (_tabelaGlobal.Any(aberto => aberto.No == no))
             return Erro($"'{caminhoNormal}' está aberto e não pode ser removido");
 
-        // Devolve os blocos da cadeia e tira a entrada do diretório pai.
+        // libera blocos e remove do pai
         var blocos = CadeiaDeBlocos(no);
         foreach (var bloco in blocos)
         {
@@ -300,7 +292,7 @@ public sealed class SistemaArquivos
 
     // ---------------------------------------------------------------- auxiliares
 
-    /// <summary>Pega o primeiro bloco livre e o pendura no FIM da cadeia do arquivo.</summary>
+    // anexa 1º bloco livre ao fim da cadeia
     private void AnexarBloco(NoI no)
     {
         var novo = Array.IndexOf(_blocoOcupado, false);
@@ -310,12 +302,12 @@ public sealed class SistemaArquivos
         if (no.PrimeiroBloco is null)
             no.PrimeiroBloco = novo;
         else
-            _proximoBloco[CadeiaDeBlocos(no)[^1]] = novo;   // o antigo último bloco passa a apontar para o novo
+            _proximoBloco[CadeiaDeBlocos(no)[^1]] = novo;   // antigo último -> novo
 
         no.QuantidadeBlocos++;
     }
 
-    /// <summary>Mostra quais blocos da cadeia uma leitura/escrita tocou e quantos ponteiros foi preciso seguir até eles.</summary>
+    // blocos tocados (para o log)
     private string DescreverBlocos(NoI no, int inicio, int quantidade)
     {
         var cadeia = CadeiaDeBlocos(no);
@@ -339,7 +331,7 @@ public sealed class SistemaArquivos
         return null;
     }
 
-    /// <summary>Anda pela árvore a partir da raiz, um nome por vez. Nulo se algum trecho não existir.</summary>
+    // resolve caminho a partir da raiz
     private NoI? Resolver(string caminho)
     {
         var partes = Partes(caminho);
