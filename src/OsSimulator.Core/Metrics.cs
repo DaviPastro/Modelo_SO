@@ -2,7 +2,6 @@ using static System.FormattableString;
 
 namespace OsSimulator.Core;
 
-// Métricas por thread (tempo lógico)
 public sealed record MetricasThread(
     string Thread,
     string Processo,
@@ -13,33 +12,25 @@ public sealed record MetricasThread(
     int Espera,
     int Bloqueado)
 {
-    // retorno = fim - chegada
     public int Retorno => Finalizacao - Chegada;
 
-    // resposta = 1º despacho - chegada
     public int Resposta => PrimeiroDespacho - Chegada;
 }
 
-// uso do dispositivo
 public sealed record MetricasDispositivo(string Dispositivo, TipoDispositivo Tipo, int Atendidas, int TempoOcupado, double Utilizacao);
 
-// uso da memória
 public sealed record MetricasMemoria(int NumeroMolduras, int TamanhoPagina, int Acessos, int Faltas, int Substituicoes)
 {
-    // faltas / acessos
     public double TaxaFaltas => Acessos == 0 ? 0 : (double)Faltas / Acessos;
 }
 
-// uso do sistema de arquivos
 public sealed record MetricasArquivos(int OperacoesComSucesso, int OperacoesInvalidas, int BlocosUsados, int TotalBlocos);
 
-// retorno do processo (última thread)
 public sealed record MetricasProcesso(string Processo, int Chegada, int Finalizacao)
 {
     public int Retorno => Finalizacao - Chegada;
 }
 
-// Métricas gerais, calculadas no fim
 public sealed record MetricasSimulacao(
     int TempoTotal,
     int TempoUtilCpu,
@@ -51,13 +42,12 @@ public sealed record MetricasSimulacao(
     MetricasMemoria Memoria,
     MetricasArquivos Arquivos)
 {
-    public int TempoOcioso => TempoTotal - TempoUtilCpu - TempoTrocas;   // útil + troca + ocioso = total
+    public int TempoOcioso => TempoTotal - TempoUtilCpu - TempoTrocas;
 
     public double UtilizacaoCpu => Proporcao(TempoUtilCpu, TempoTotal);
     public double ProporcaoSobrecarga => Proporcao(TempoTrocas, TempoTotal);
     public double ProporcaoOciosa => Proporcao(TempoOcioso, TempoTotal);
 
-    // throughput = processos / tempo
     public double Throughput => Proporcao(Processos.Count, TempoTotal);
 
     public double RetornoMedio => Threads.Count == 0 ? 0 : Threads.Average(t => t.Retorno);
@@ -114,7 +104,6 @@ public sealed record MetricasSimulacao(
                 SistemaArquivos.TotalBlocos));
     }
 
-    // saída formatada (Invariant = ponto decimal)
     public IEnumerable<string> Formatar()
     {
         yield return "===== MÉTRICAS =====";

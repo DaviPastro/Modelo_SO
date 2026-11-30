@@ -2,7 +2,6 @@ using static System.FormattableString;
 
 namespace OsSimulator.Core;
 
-// Parâmetros da execução (com padrões)
 public sealed record ConfiguracaoSimulacao
 {
     private static readonly string[] AlgoritmosValidos = ["fcfs", "rr", "prioridade"];
@@ -18,7 +17,6 @@ public sealed record ConfiguracaoSimulacao
     public int TempoTerminal { get; init; } = 3;
     public int Semente { get; init; } = 42;
 
-    // valida valores; erro = ArgumentException
     public void Validar()
     {
         if (!AlgoritmosValidos.Contains(Algoritmo))
@@ -34,7 +32,6 @@ public sealed record ConfiguracaoSimulacao
         ExigirPositivo(TempoTerminal, "terminal");
     }
 
-    // linha CONFIGURACAO do log
     public string Descrever() => Invariant($"carga={ArquivoCarga} algoritmo={Algoritmo} quantum={Quantum} troca={CustoTrocaContexto} pagina={TamanhoPagina} molduras={NumeroMolduras} falta-pagina={TempoFaltaPagina} disco={TempoDisco} terminal={TempoTerminal} semente={Semente}");
 
     private static void ExigirPositivo(int valor, string opcao)

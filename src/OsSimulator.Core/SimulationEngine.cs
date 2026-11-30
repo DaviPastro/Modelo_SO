@@ -1,6 +1,5 @@
 namespace OsSimulator.Core;
 
-// Motor: relógio lógico, fila de eventos, tratadores (mecanismo)
 public sealed class MotorSimulacao
 {
     private readonly IEscalonador _escalonador;
@@ -15,7 +14,6 @@ public sealed class MotorSimulacao
         _escalonador = escalonador;
         _configuracao = configuracao;
 
-        // disco (bloco) e terminal (caractere)
         _dispositivos = new Dictionary<string, Dispositivo>(StringComparer.Ordinal)
         {
             ["disco"] = new Dispositivo("disco", TipoDispositivo.Bloco, configuracao.TempoDisco),
@@ -32,8 +30,6 @@ public sealed class MotorSimulacao
     public GerenciadorMemoria Memoria { get; }
     public SistemaArquivos Arquivos { get; } = new();
 
-    // ---------------------------------------------------------------- laço principal
-
     public void Executar(CargaTrabalho carga)
     {
         Registrar("CONFIGURACAO", "SIM", _configuracao.Descrever());
@@ -42,21 +38,18 @@ public sealed class MotorSimulacao
             .OrderBy(p => p.TempoChegada)
             .ThenBy(p => p.Identificador, StringComparer.Ordinal);
 
-        // semente: só eventos de chegada
         foreach (var processo in processosOrdenados)
             _eventos.Enfileirar(new EventoSimulacao(processo.TempoChegada, TipoEvento.ChegadaProcesso, processo));
 
-        // laço: até a fila esvaziar
         while (_eventos.Quantidade > 0)
         {
             var evento = _eventos.Retirar();
-            Relogio = evento.Tempo;   // relógio salta para o evento
+            Relogio = evento.Tempo;
             Processar(evento);
-            IniciarTrocaDeContextoSeCpuLivre();   // CPU livre? escalona
+            IniciarTrocaDeContextoSeCpuLivre();
         }
     }
 
-    // evento -> tratador
     private void Processar(EventoSimulacao evento)
     {
         switch (evento.Tipo)
@@ -71,9 +64,6 @@ public sealed class MotorSimulacao
         }
     }
 
-    // ---------------------------------------------------------------- tratadores de evento
-
-    // chegada: Novo -> Pronto
     private void TratarChegada(BlocoControleProcesso processo)
     {
         processo.TempoCriacao = Relogio;
@@ -84,14 +74,12 @@ public sealed class MotorSimulacao
             ColocarNaFilaDeProntos(thread, "ADMISSAO", "thread entrou na fila de prontos");
     }
 
-    // política escolhe; agenda FimTrocaContexto
     private void IniciarTrocaDeContextoSeCpuLivre()
     {
         if (!Cpu.Livre) return;
         var proxima = _escalonador.SelecionarProxima();
         if (proxima is null) return;
 
-        // fecha a espera na seleção (troca não é espera)
         proxima.TempoEspera += Relogio - proxima.InicioEsperaAtual!.Value;
         proxima.InicioEsperaAtual = null;
 
@@ -101,18 +89,16 @@ public sealed class MotorSimulacao
         _eventos.Enfileirar(new EventoSimulacao(Relogio + custo, TipoEvento.FimTrocaContexto, proxima.Processo, proxima));
     }
 
-    // POP + despacho
     private void TratarFimTrocaContexto(BlocoControleThread thread)
     {
         Cpu.ConcluirTrocaDeContexto();
         Registrar("FIM_TROCA", thread.Identificador,
             $"contexto restaurado da pilha lógica (PC={Cpu.Registradores!.ContadorPrograma}, restante={Cpu.Registradores.TempoRestante})");
         MudarEstado(thread, EstadoThread.Executando, "DESPACHO", "thread assumiu a CPU");
-        thread.TempoPrimeiroDespacho ??= Relogio;   // só o 1º despacho (resposta)
+        thread.TempoPrimeiroDespacho ??= Relogio;
         ExecutarOperacaoAtual(thread);
     }
 
-    // surto concluído: PC++
     private void TratarFimSurtoCpu(BlocoControleThread thread)
     {
         if (Cpu.ThreadAtual != thread || Cpu.EmTrocaDeContexto)
@@ -128,7 +114,6 @@ public sealed class MotorSimulacao
         ExecutarOperacaoAtual(thread);
     }
 
-    // RR: quantum esgotado, surto não
     private void TratarFimQuantum(BlocoControleThread thread)
     {
         if (Cpu.ThreadAtual != thread || Cpu.EmTrocaDeContexto)
@@ -142,21 +127,18 @@ public sealed class MotorSimulacao
 
         if (!_escalonador.PossuiThreadsProntas)
         {
-            // fila vazia: novo quantum sem troca
             Registrar("NOVO_QUANTUM", thread.Identificador,
                 $"quantum esgotado, mas a fila de prontos está vazia (restante={registradores.TempoRestante})");
             ExecutarOperacaoAtual(thread);
             return;
         }
 
-        // preempção: PUSH e volta ao fim da fila
         Registrar("FIM_QUANTUM", thread.Identificador,
             $"quantum de {quantum} esgotado; contexto salvo na pilha lógica (PC={registradores.ContadorPrograma}, restante={registradores.TempoRestante})");
         Cpu.SalvarContextoELiberar();
         ColocarNaFilaDeProntos(thread, "PREEMPCAO", "quantum esgotado, thread volta ao fim da fila");
     }
 
-    // interrupção: acorda a thread (ou guarda resultado) e inicia o próximo
     private void TratarInterrupcaoEs(Dispositivo dispositivo)
     {
         var requisicao = dispositivo.Concluir();
@@ -178,7 +160,6 @@ public sealed class MotorSimulacao
             IniciarServicoEs(dispositivo);
     }
 
-    // fim da falta: carrega página (FIFO) e desbloqueia
     private void TratarFimFaltaPagina(BlocoControleThread thread, int pagina)
     {
         var processo = thread.Processo;
@@ -186,7 +167,6 @@ public sealed class MotorSimulacao
 
         if (entrada.Presente)
         {
-            // outra thread do processo já carregou
             Registrar("CARGA_PAGINA", processo.Identificador,
                 $"página {pagina} já estava carregada na moldura {entrada.Moldura} por outra thread");
         }
@@ -202,9 +182,6 @@ public sealed class MotorSimulacao
         Desbloquear(thread, $"página {pagina} disponível na memória");
     }
 
-    // ---------------------------------------------------------------- execução das operações
-
-    // executa a operação apontada pelo PC
     private void ExecutarOperacaoAtual(BlocoControleThread thread)
     {
         var registradores = Cpu.Registradores!;
@@ -218,7 +195,7 @@ public sealed class MotorSimulacao
         switch (operacao)
         {
             case OperacaoCpu operacaoCpu:
-                if (registradores.TempoRestante == 0)   // 0 = surto novo; senão retoma
+                if (registradores.TempoRestante == 0)
                     registradores.TempoRestante = operacaoCpu.Duracao;
                 AgendarFatiaDeCpu(thread, registradores);
                 break;
@@ -240,7 +217,6 @@ public sealed class MotorSimulacao
         }
     }
 
-    // sem quantum ou cabe: FimSurtoCpu; senão: FimQuantum
     private void AgendarFatiaDeCpu(BlocoControleThread thread, ContextoCpu registradores)
     {
         var quantum = _escalonador.Quantum;
@@ -258,7 +234,6 @@ public sealed class MotorSimulacao
         }
     }
 
-    // E/S: PC avança já no pedido
     private void SolicitarEs(BlocoControleThread thread, OperacaoEs operacao)
     {
         Cpu.Registradores!.ContadorPrograma++;
@@ -266,7 +241,6 @@ public sealed class MotorSimulacao
         PedirDispositivo(thread, _dispositivos[operacao.Dispositivo], operacao.Bloqueante);
     }
 
-    // pedido ao dispositivo (E/S e arquivos)
     private void PedirDispositivo(BlocoControleThread thread, Dispositivo dispositivo, bool bloqueante)
     {
         var modo = bloqueante ? "bloqueante" : "não bloqueante";
@@ -281,17 +255,14 @@ public sealed class MotorSimulacao
 
         if (bloqueante)
         {
-            // bloqueante: espera a interrupção
             Bloquear(thread, $"aguardando o {dispositivo.Nome}");
         }
         else
         {
-            // não bloqueante: segue na CPU
             ExecutarOperacaoAtual(thread);
         }
     }
 
-    // arquivo: erro segue; ler/escrever -> disco
     private void ExecutarOperacaoArquivo(BlocoControleThread thread, OperacaoArquivo operacao)
     {
         var processo = thread.Processo;
@@ -313,7 +284,6 @@ public sealed class MotorSimulacao
             ExecutarOperacaoAtual(thread);
     }
 
-    // agenda InterrupcaoEs (agora + serviço)
     private void IniciarServicoEs(Dispositivo dispositivo)
     {
         var requisicao = dispositivo.EmAtendimento!;
@@ -324,7 +294,6 @@ public sealed class MotorSimulacao
             requisicao.Thread.Processo, requisicao.Thread, dispositivo));
     }
 
-    // memória: acerto segue; falta bloqueia SEM PC++ (reinício)
     private void AcessarMemoria(BlocoControleThread thread, OperacaoMemoria operacao)
     {
         var processo = thread.Processo;
@@ -348,7 +317,6 @@ public sealed class MotorSimulacao
             Relogio + _configuracao.TempoFaltaPagina, TipoEvento.FimFaltaPagina, processo, thread, Pagina: traducao.Pagina));
     }
 
-    // bloqueio único: PUSH + Bloqueado
     private void Bloquear(BlocoControleThread thread, string motivo)
     {
         Cpu.SalvarContextoELiberar();
@@ -356,7 +324,6 @@ public sealed class MotorSimulacao
         MudarEstado(thread, EstadoThread.Bloqueado, "BLOQUEIO", motivo);
     }
 
-    // fecha bloqueio e volta a Pronto
     private void Desbloquear(BlocoControleThread thread, string motivo)
     {
         thread.TempoBloqueado += Relogio - thread.InicioBloqueioAtual!.Value;
@@ -364,7 +331,6 @@ public sealed class MotorSimulacao
         ColocarNaFilaDeProntos(thread, "DESBLOQUEIO", motivo);
     }
 
-    // thread terminou: libera CPU sem salvar
     private void FinalizarThread(BlocoControleThread thread)
     {
         Cpu.Liberar();
@@ -372,9 +338,6 @@ public sealed class MotorSimulacao
         MudarEstado(thread, EstadoThread.Finalizado, "FINALIZACAO", "todas as operações foram concluídas");
     }
 
-    // ---------------------------------------------------------------- utilitários
-
-    // única entrada na fila de prontos: estado + espera + escalonador
     private void ColocarNaFilaDeProntos(BlocoControleThread thread, string tipoEvento, string motivo)
     {
         MudarEstado(thread, EstadoThread.Pronto, tipoEvento, motivo);
@@ -382,7 +345,6 @@ public sealed class MotorSimulacao
         _escalonador.Enfileirar(thread);
     }
 
-    // único ponto que muda estado; registra a causa no log
     private void MudarEstado(BlocoControleThread thread, EstadoThread novoEstado, string tipoEvento, string motivo)
     {
         var estadoAnterior = thread.Estado;
@@ -402,7 +364,6 @@ public sealed class MotorSimulacao
 
             if (processo.Estado == EstadoProcesso.Finalizado)
             {
-                // processo finalizado: libera memória e fecha arquivos
                 var liberadas = Memoria.LiberarMolduras(processo);
                 if (liberadas > 0)
                     Registrar("LIBERACAO_MEMORIA", processo.Identificador, $"{liberadas} moldura(s) devolvida(s) à memória");
@@ -414,7 +375,6 @@ public sealed class MotorSimulacao
         }
     }
 
-    // grava linha no log com o relógio atual
     private void Registrar(string tipo, string sujeito, string descricao) =>
         _registro.Add(new EntradaLog(Relogio, tipo, sujeito, descricao));
 }

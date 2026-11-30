@@ -2,7 +2,6 @@ using System.Text.Json;
 
 namespace OsSimulator.Core;
 
-// Lê e valida o JSON; monta PCBs e TCBs
 public static class LeitorCargaTrabalho
 {
     private static readonly JsonSerializerOptions OpcoesJson = new() { PropertyNameCaseInsensitive = true };
@@ -58,7 +57,6 @@ public static class LeitorCargaTrabalho
         return new BlocoControleThread(origem.Identificador, processo, operacoes);
     }
 
-    // JSON -> Operacao (cpu, es, memoria, arquivo)
     private static Operacao CriarOperacao(EntradaOperacao entrada, string idThread)
     {
         switch (entrada.Tipo?.ToLowerInvariant())
@@ -122,7 +120,6 @@ public static class LeitorCargaTrabalho
         return new OperacaoArquivo(acao, entrada.Caminho, bytes, modo, permissoes);
     }
 
-    // DTOs do JSON
     private sealed class EntradaCarga
     {
         public List<EntradaProcesso>? Processos { get; set; }
@@ -147,12 +144,12 @@ public static class LeitorCargaTrabalho
         public string? Tipo { get; set; }
         public int Duracao { get; set; }
         public string? Dispositivo { get; set; }
-        public bool? Bloqueante { get; set; }   // padrão: bloqueante
-        public int? Endereco { get; set; }   // endereço lógico
-        public string? Acao { get; set; }   // ação de arquivo
+        public bool? Bloqueante { get; set; }
+        public int? Endereco { get; set; }
+        public string? Acao { get; set; }
         public string? Caminho { get; set; }
         public int? Bytes { get; set; }
-        public string? Modo { get; set; }       // abertura: r ou rw
-        public string? Permissoes { get; set; } // criação: r ou rw
+        public string? Modo { get; set; }
+        public string? Permissoes { get; set; }
     }
 }

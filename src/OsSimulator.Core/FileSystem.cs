@@ -4,7 +4,6 @@ public enum TipoNo { Arquivo, Diretorio }
 
 public enum AcaoArquivo { Criar, CriarDiretorio, Abrir, Ler, Escrever, Fechar, Remover, Listar }
 
-// Nó-i: atributos + início da cadeia de blocos
 public sealed class NoI
 {
     internal NoI(int numero, string nome, TipoNo tipo, string permissoes, int agora, NoI? pai)
@@ -23,7 +22,6 @@ public sealed class NoI
     public string Nome { get; }
     public TipoNo Tipo { get; }
 
-    // "r" ou "rw"
     public string Permissoes { get; }
     public bool PermiteEscrita => Permissoes == "rw";
 
@@ -32,17 +30,14 @@ public sealed class NoI
     public int ModificadoEm { get; internal set; }
     public int AcessadoEm { get; internal set; }
 
-    // 1º bloco da cadeia; null = vazio
     public int? PrimeiroBloco { get; internal set; }
     public int QuantidadeBlocos { get; internal set; }
 
     public NoI? Pai { get; }
 
-    // filhos do diretório (nome -> nó-i)
     public SortedDictionary<string, NoI> Filhos { get; } = new(StringComparer.Ordinal);
 }
 
-// Tabela global de abertos: nó-i, modo, posição
 public sealed class ArquivoAberto
 {
     internal ArquivoAberto(NoI no, string caminho, string modo)
@@ -58,16 +53,13 @@ public sealed class ArquivoAberto
     public int Posicao { get; internal set; }
 }
 
-// resultado: sucesso, mensagem, usa disco?
 public sealed record ResultadoArquivo(bool Sucesso, string Mensagem, bool UsaDisco = false);
 
-// Sistema de arquivos: árvore, nós-i, alocação encadeada
 public sealed class SistemaArquivos
 {
     public const int TamanhoBloco = 4;
     public const int TotalBlocos = 64;
 
-    // disco lógico: ocupado? + próximo bloco (encadeamento)
     private readonly bool[] _blocoOcupado = new bool[TotalBlocos];
     private readonly int?[] _proximoBloco = new int?[TotalBlocos];
 
@@ -83,11 +75,9 @@ public sealed class SistemaArquivos
     public IReadOnlyList<ArquivoAberto> TabelaGlobal => _tabelaGlobal;
     public int BlocosLivres => _blocoOcupado.Count(ocupado => !ocupado);
 
-    // Métricas
     public int OperacoesComSucesso { get; private set; }
     public int OperacoesInvalidas { get; private set; }
 
-    // ponto de entrada: despacha pela ação
     public ResultadoArquivo Executar(BlocoControleProcesso processo, OperacaoArquivo operacao, int agora)
     {
         var resultado = operacao.Acao switch
@@ -108,7 +98,6 @@ public sealed class SistemaArquivos
         return resultado;
     }
 
-    // fecha tudo do processo finalizado
     public int FecharTodos(BlocoControleProcesso processo)
     {
         var descritores = processo.TabelaDescritores.Keys.ToList();
@@ -117,7 +106,6 @@ public sealed class SistemaArquivos
         return descritores.Count;
     }
 
-    // percorre a cadeia de blocos
     public IReadOnlyList<int> CadeiaDeBlocos(NoI no)
     {
         var cadeia = new List<int>();
@@ -129,8 +117,6 @@ public sealed class SistemaArquivos
         }
         return cadeia;
     }
-
-    // ---------------------------------------------------------------- operações
 
     private ResultadoArquivo Criar(string caminho, TipoNo tipo, string permissoes, int agora)
     {
@@ -169,7 +155,6 @@ public sealed class SistemaArquivos
         if (DescritorDe(processo, caminhoNormal) is not null)
             return Erro($"'{caminhoNormal}' já está aberto por {processo.Identificador}");
 
-        // entrada global + menor descritor livre no processo
         var aberto = new ArquivoAberto(no, caminhoNormal, modo);
         _tabelaGlobal.Add(aberto);
 
@@ -211,15 +196,13 @@ public sealed class SistemaArquivos
             return Erro($"escrita em '{caminhoNormal}', que não está aberto por {processo.Identificador}");
 
         var aberto = processo.TabelaDescritores[descritor.Value];
-        // precisa de modo rw
         if (aberto.Modo != "rw")
             return Erro($"descritor {descritor}: '{caminhoNormal}' foi aberto somente para leitura");
 
         var no = aberto.No;
         var novoTamanho = Math.Max(no.Tamanho, aberto.Posicao + bytes);
-        var blocosNecessarios = (novoTamanho + TamanhoBloco - 1) / TamanhoBloco;   // arredonda para cima
+        var blocosNecessarios = (novoTamanho + TamanhoBloco - 1) / TamanhoBloco;
         var faltam = blocosNecessarios - no.QuantidadeBlocos;
-        // disco cheio
         if (faltam > BlocosLivres)
             return Erro($"disco cheio: '{caminhoNormal}' precisaria de mais {faltam} bloco(s), mas há {BlocosLivres} livre(s)");
 
@@ -261,7 +244,6 @@ public sealed class SistemaArquivos
         if (_tabelaGlobal.Any(aberto => aberto.No == no))
             return Erro($"'{caminhoNormal}' está aberto e não pode ser removido");
 
-        // libera blocos e remove do pai
         var blocos = CadeiaDeBlocos(no);
         foreach (var bloco in blocos)
         {
@@ -290,9 +272,6 @@ public sealed class SistemaArquivos
         return Ok($"conteúdo de '{Normalizar(caminho)}': {conteudo}");
     }
 
-    // ---------------------------------------------------------------- auxiliares
-
-    // anexa 1º bloco livre ao fim da cadeia
     private void AnexarBloco(NoI no)
     {
         var novo = Array.IndexOf(_blocoOcupado, false);
@@ -302,12 +281,11 @@ public sealed class SistemaArquivos
         if (no.PrimeiroBloco is null)
             no.PrimeiroBloco = novo;
         else
-            _proximoBloco[CadeiaDeBlocos(no)[^1]] = novo;   // antigo último -> novo
+            _proximoBloco[CadeiaDeBlocos(no)[^1]] = novo;
 
         no.QuantidadeBlocos++;
     }
 
-    // blocos tocados (para o log)
     private string DescreverBlocos(NoI no, int inicio, int quantidade)
     {
         var cadeia = CadeiaDeBlocos(no);
@@ -331,7 +309,6 @@ public sealed class SistemaArquivos
         return null;
     }
 
-    // resolve caminho a partir da raiz
     private NoI? Resolver(string caminho)
     {
         var partes = Partes(caminho);

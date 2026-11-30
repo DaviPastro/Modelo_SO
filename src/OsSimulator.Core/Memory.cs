@@ -1,13 +1,11 @@
 namespace OsSimulator.Core;
 
-// Entrada da tabela de páginas: presente? moldura?
 public sealed class EntradaTabelaPaginas
 {
     public bool Presente { get; internal set; }
     public int? Moldura { get; internal set; }
 }
 
-// Tabela de páginas; entrada criada sob demanda (ausente)
 public sealed class EspacoEnderecamento
 {
     private readonly SortedDictionary<int, EntradaTabelaPaginas> _tabela = new();
@@ -25,21 +23,17 @@ public sealed class EspacoEnderecamento
     }
 }
 
-// ocupante da moldura (processo, página)
 public sealed record OcupacaoMoldura(BlocoControleProcesso Processo, int Pagina);
 
-// tradução; Moldura null = falta
 public sealed record Traducao(int EnderecoLogico, int Pagina, int Deslocamento, int? Moldura, int? EnderecoFisico)
 {
     public bool Acerto => Moldura is not null;
 }
 
-// Memória física: molduras + substituição FIFO
 public sealed class GerenciadorMemoria
 {
     private readonly OcupacaoMoldura?[] _molduras;
 
-    // FIFO: [0] = mais antiga = próxima vítima
     private readonly List<int> _ordemCarga = [];
 
     public GerenciadorMemoria(int tamanhoPagina, int numeroMolduras)
@@ -52,19 +46,16 @@ public sealed class GerenciadorMemoria
     public int NumeroMolduras => _molduras.Length;
     public IReadOnlyList<OcupacaoMoldura?> Molduras => _molduras;
 
-    // Métricas
     public int AcessosConcluidos { get; private set; }
     public int Faltas { get; private set; }
     public int Substituicoes { get; private set; }
 
-    // lógico -> (página, deslocamento) -> físico
     public Traducao Traduzir(BlocoControleProcesso processo, int enderecoLogico)
     {
-        var pagina = enderecoLogico / TamanhoPagina;   // página = endereço / tamanho
-        var deslocamento = enderecoLogico % TamanhoPagina;   // deslocamento = resto
+        var pagina = enderecoLogico / TamanhoPagina;
+        var deslocamento = enderecoLogico % TamanhoPagina;
         var entrada = processo.EspacoEnderecamento.Entrada(pagina);
 
-        // ausente: falta de página
         if (!entrada.Presente)
         {
             Faltas++;
@@ -76,7 +67,6 @@ public sealed class GerenciadorMemoria
         return new Traducao(enderecoLogico, pagina, deslocamento, moldura, moldura * TamanhoPagina + deslocamento);
     }
 
-    // carrega página: moldura livre ou vítima FIFO
     public (int Moldura, OcupacaoMoldura? Vitima) CarregarPagina(BlocoControleProcesso processo, int pagina)
     {
         OcupacaoMoldura? vitima = null;
@@ -84,18 +74,18 @@ public sealed class GerenciadorMemoria
 
         if (moldura < 0)
         {
-            moldura = _ordemCarga[0];   // vítima FIFO
+            moldura = _ordemCarga[0];
             _ordemCarga.RemoveAt(0);
             vitima = _molduras[moldura]!;
 
             var entradaVitima = vitima.Processo.EspacoEnderecamento.Entrada(vitima.Pagina);
-            entradaVitima.Presente = false;   // vítima sai da tabela do dono
+            entradaVitima.Presente = false;
             entradaVitima.Moldura = null;
             Substituicoes++;
         }
 
         _molduras[moldura] = new OcupacaoMoldura(processo, pagina);
-        _ordemCarga.Add(moldura);   // entra no fim da fila FIFO
+        _ordemCarga.Add(moldura);
 
         var entrada = processo.EspacoEnderecamento.Entrada(pagina);
         entrada.Presente = true;
@@ -103,7 +93,6 @@ public sealed class GerenciadorMemoria
         return (moldura, vitima);
     }
 
-    // libera molduras do processo finalizado
     public int LiberarMolduras(BlocoControleProcesso processo)
     {
         var liberadas = 0;
